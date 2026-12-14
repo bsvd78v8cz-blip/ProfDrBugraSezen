@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prof. Dr. Celal Buğra Sezen | Göğüs Cerrahisi Uzmanı – İstanbul</title>
+<meta name="claude:search" content="Single-page personal website redesign for a thoracic surgeon. Dark teal hero with a breathing animation, statistics, disease cards, robotic surgery section, career timeline, education section and a contact form. Turkish language. Resembles a modern medical practitioner landing page.">
+<meta name="description" content="Prof. Dr. Celal Buğra Sezen – Göğüs cerrahisi, robotik ve minimal invaziv akciğer cerrahisi. Akciğer kanseri, pektus, sempatektomi, mezotelyoma ve pnömotoraks tedavisi. Yedikule, İstanbul.">
+<meta property="og:title" content="Prof. Dr. Celal Buğra Sezen | Göğüs Cerrahisi">
+<meta property="og:description" content="Robotik ve minimal invaziv göğüs cerrahisi. Hayat nefestir.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c1633">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Physician","name":"Prof. Dr. Celal Buğra Sezen","medicalSpecialty":"Thoracic Surgery","url":"https://www.bugrasezen.com/","telephone":"+905531605531","address":{"@type":"PostalAddress","streetAddress":"Yedikule Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi, Zeytinburnu","addressLocality":"İstanbul","addressCountry":"TR"},"sameAs":["https://www.linkedin.com/in/bugrasezen/","https://www.instagram.com/profdrbugrasezen/","https://youtube.com/c/bugrasezen"]}
+</script>
+<style>
+:root{
+  --ink:#0c1633; --ink-2:#14234d; --teal:#2f6fed;--blue:#2f6fed; --mint:#cfe0ff; --sand:#f6f2ea; --paper:#fbfaf6;
+  --text:#1c2b30; --muted:#5b6b70; --line:#e2ddd0; --accent:#c8553d;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:14px;display:block}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;transition:.25s;border:1.5px solid transparent;cursor:pointer}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#ad4430;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--ink-2)}
+
+/* NAV */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
+header.scrolled{background:rgba(251,250,246,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{font-family:var(--serif);font-size:1.15rem;font-weight:600;text-decoration:none;color:#fff;letter-spacing:.02em;display:flex;align-items:center;gap:12px}
+.brand i{width:34px;height:34px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:.8rem}
+header.scrolled .brand{color:var(--ink)}
+nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+.brand{white-space:nowrap}
+nav a{white-space:nowrap;text-decoration:none;font-size:.9rem;font-weight:500;color:rgba(255,255,255,.88);transition:.2s}
+header.scrolled nav a{color:var(--text)}
+nav a:hover{color:var(--mint)}
+header.scrolled nav a:hover{color:var(--teal)}
+nav a.cta{background:var(--accent);color:#fff!important;padding:9px 20px;border-radius:999px}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
+header.scrolled .burger{color:var(--ink)}
+
+/* HERO */
+.hero{background:radial-gradient(1200px 600px at 75% 40%,#1f3a80 0%,var(--ink) 60%);color:#fff;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);margin-bottom:12px}
+.hero h1 em{font-style:italic;color:var(--mint)}
+.hero .title{font-size:1.05rem;color:var(--mint);margin-bottom:24px;letter-spacing:.04em}
+.hero p.lead{font-size:1.15rem;color:rgba(255,255,255,.82);max-width:540px;margin-bottom:36px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.breath{position:relative;aspect-ratio:1;max-width:420px;margin-inline:auto;width:100%}
+.breath .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(207,224,255,.5);animation:breathe 7s ease-in-out infinite}
+.breath .ring:nth-child(2){inset:12%;animation-delay:.6s;border-color:rgba(207,224,255,.35)}
+.breath .ring:nth-child(3){inset:24%;animation-delay:1.2s;border-color:rgba(207,224,255,.25)}
+.breath .core{position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle,#cfe0ff,#2f6fed 70%);animation:breathe 7s ease-in-out infinite;animation-delay:1.8s;box-shadow:0 0 80px rgba(207,224,255,.5)}
+.breath .label{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--ink);text-align:center;line-height:1.3;pointer-events:none;z-index:2}
+@keyframes breathe{0%,100%{transform:scale(.88);opacity:.7}50%{transform:scale(1.06);opacity:1}}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:.72rem;letter-spacing:.2em;color:rgba(255,255,255,.5);text-transform:uppercase}
+
+/* HERO v2 */
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(207,224,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(207,224,255,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 70% 50%,#000 0,transparent 70%);-webkit-mask-image:radial-gradient(circle at 70% 50%,#000 0,transparent 70%)}
+.hero-grid{grid-template-columns:.9fr 1.1fr;position:relative;z-index:1}
+.hero-grid>div:first-child>*{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+.hero-grid>div:first-child>:nth-child(2){animation-delay:.12s}.hero-grid>div:first-child>:nth-child(3){animation-delay:.24s}
+.hero-grid>div:first-child>:nth-child(4){animation-delay:.36s}.hero-grid>div:first-child>:nth-child(5){animation-delay:.48s}.hero-grid>div:first-child>:nth-child(6){animation-delay:.6s}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero h1{font-size:clamp(3rem,7vw,6rem);line-height:1}
+.guide{margin-top:44px;display:flex;align-items:center;gap:16px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mint)}
+.guide span{min-width:110px}
+.guide i{display:block;width:140px;height:2px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden}
+.guide b{display:block;height:100%;width:0;background:var(--mint)}
+.lungs{position:relative;height:min(78vh,640px);min-height:420px}
+.lungs canvas{position:absolute;inset:0;width:100%;height:100%}
+.chip{position:absolute;padding:10px 18px;border-radius:999px;font-size:.82rem;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(207,224,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:floaty 6s ease-in-out infinite;white-space:nowrap}
+.chip b{color:var(--mint)}
+.chip.c1{left:-2%;top:18%}.chip.c2{right:-2%;top:46%;animation-delay:-2s}.chip.c3{left:-2%;bottom:12%;animation-delay:-4s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media (max-width:900px){.lungs{height:420px}.hero h1{font-size:3.2rem}.chip.c2{right:0}}
+@media (prefers-reduced-motion:reduce){.chip,.hero-grid>div>*{animation:none!important}}
+
+/* DIALOG */
+dialog.dz{border:0;border-radius:26px;padding:0;width:min(880px,94vw);max-height:90vh;overflow:hidden;background:var(--paper);box-shadow:0 40px 100px rgba(0,0,0,.5);color:var(--text)}
+dialog.dz[open]{display:flex;flex-direction:column;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+dialog.dz::backdrop{background:rgba(5,22,27,.7);backdrop-filter:blur(6px)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.dz-head{background:linear-gradient(135deg,var(--ink),var(--ink-2));color:#fff;padding:38px 44px 30px;position:relative}
+.dz-head h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:8px}
+.dz-head p{color:rgba(255,255,255,.75);max-width:600px}
+.dz-x{position:absolute;right:18px;top:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:1.3rem;cursor:pointer}
+.dz-x:hover{background:rgba(255,255,255,.12)}
+.dz-body{overflow:auto;padding:34px 44px}
+.dz-sec{margin-bottom:30px}
+.dz-sec h3{font-size:1.3rem;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.dz-sec h3::before{content:"";width:22px;height:3px;background:var(--accent);border-radius:2px}
+.dz-sec p{color:var(--muted);margin-bottom:10px}
+.dz-sec ul{list-style:none;display:grid;gap:8px}
+.dz-sec li{padding:10px 14px 10px 38px;background:#fff;border:1px solid var(--line);border-radius:12px;position:relative;font-size:.96rem}
+.dz-sec li::before{content:"";position:absolute;left:15px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.dz-note{background:#fff4ef;border:1px solid #f0cbbd;border-radius:14px;padding:16px 18px;font-size:.93rem;color:#6b2e1f;margin-bottom:30px}
+.dz-faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.dz-faq summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.dz-faq summary::after{content:"+";color:var(--teal);font-size:1.3rem;line-height:1}
+.dz-faq details[open] summary::after{content:"–"}
+.dz-faq details p{margin-top:10px;color:var(--muted);font-size:.96rem}
+.dz-foot{padding:18px 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#fff}
+.dz-foot small{color:var(--muted);max-width:430px;font-size:.78rem;line-height:1.4}
+@media (max-width:600px){.dz-head,.dz-body,.dz-foot{padding-inline:22px}}
+
+/* STATS */
+.stats{background:var(--sand);padding:0;border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:44px 20px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat b{display:block;font-family:var(--serif);font-size:2.8rem;color:var(--ink);line-height:1}
+.stat span{font-size:.88rem;color:var(--muted)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.about h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:22px}
+.about p{color:var(--muted);margin-bottom:16px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.badge{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:.84rem;background:#fff;color:var(--ink-2);font-weight:500}
+.about-card{position:sticky;top:100px;background:var(--ink);color:#fff;border-radius:22px;padding:40px}
+.about-card h3{font-size:1.5rem;margin-bottom:12px;color:var(--mint)}
+.about-card p{color:rgba(255,255,255,.8)}
+.about-card ul{list-style:none;margin-top:18px}
+.about-card li{padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:.95rem}
+
+/* SERVICES */
+.services{background:var(--sand)}
+.sec-head{max-width:680px;margin-bottom:50px}
+.sec-head h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:14px}
+.sec-head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 30px;display:flex;flex-direction:column;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(11,42,51,.35);border-color:var(--teal)}
+.card .ic{width:50px;height:50px;border-radius:14px;background:var(--mint);display:grid;place-items:center;margin-bottom:20px;font-size:1.4rem}
+.card h3{font-size:1.4rem;margin-bottom:10px}
+.card p{color:var(--muted);font-size:.95rem;flex:1;margin-bottom:20px}
+.card a{color:var(--teal);font-weight:600;font-size:.92rem;text-decoration:none}
+.card a:hover{text-decoration:underline}
+
+/* ROBOTIC */
+.robotic{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.robotic::after{content:"";position:absolute;right:-200px;top:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(47,111,237,.35),transparent 70%)}
+.robotic .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;position:relative;z-index:1}
+.robotic h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:20px}
+.robotic p{color:rgba(255,255,255,.78);margin-bottom:16px}
+.pts{display:grid;gap:14px}
+.pt{display:flex;gap:16px;padding:22px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.04)}
+.pt b{font-family:var(--serif);color:var(--mint);font-size:1.5rem;min-width:44px}
+.pt h4{font-size:1.05rem;margin-bottom:2px}
+.pt span{font-size:.9rem;color:rgba(255,255,255,.7)}
+
+/* TIMELINE */
+.tl{position:relative;max-width:820px;margin-inline:auto;padding-left:34px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 30px 26px}
+.tl-item::before{content:"";position:absolute;left:-34px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--teal)}
+.tl-item.hl::before{background:var(--accent);border-color:var(--accent)}
+.tl-item time{font-family:var(--serif);font-weight:600;color:var(--teal);font-size:1.1rem}
+.tl-item p{color:var(--text)}
+.tl-more{display:none}
+.tl.open .tl-more{display:block}
+.tl-btn{margin:10px auto 0;display:block}
+.center{text-align:center}
+.center .sec-head{margin-inline:auto}
+
+/* EDUCATION */
+.edu{background:var(--sand)}
+.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.edu-card{padding:32px;background:#fff;border-radius:20px;border:1px solid var(--line)}
+.edu-card b{font-family:var(--serif);font-size:2.4rem;color:var(--accent);display:block;line-height:1;margin-bottom:10px}
+.edu-card h3{font-size:1.2rem;margin-bottom:8px}
+.edu-card p{color:var(--muted);font-size:.95rem}
+
+/* CONTACT */
+.contact{background:linear-gradient(135deg,var(--ink),var(--ink-2));color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.contact h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:18px}
+.contact p{color:rgba(255,255,255,.78)}
+.info{margin-top:30px;display:grid;gap:18px}
+.info div{display:flex;gap:14px;align-items:flex-start}
+.info .i{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
+.info small{display:block;color:var(--mint);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.info a{text-decoration:none}
+.info a:hover{text-decoration:underline}
+form{background:#fff;color:var(--text);border-radius:22px;padding:34px;display:grid;gap:14px}
+label{font-size:.82rem;font-weight:600;color:var(--ink)}
+input,textarea{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--paper);margin-top:5px}
+input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+textarea{min-height:110px;resize:vertical}
+form small{color:var(--muted);font-size:.78rem}
+
+footer{background:#060c1e;color:rgba(255,255,255,.6);padding:36px 0;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.social{display:flex;gap:18px}
+.social a{text-decoration:none;color:#fff;opacity:.8}
+.social a:hover{opacity:1;color:var(--mint)}
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);text-decoration:none;font-size:1.6rem;transition:.25s}
+.fab:hover{transform:scale(1.08)}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.breath *{animation:none!important}html{scroll-behavior:auto}}
+
+@media (max-width:1060px){
+  .burger{display:block}
+  nav ul{position:fixed;inset:72px 0 auto 0;background:var(--paper);flex-direction:column;padding:26px;gap:20px;display:none;box-shadow:0 20px 40px rgba(0,0,0,.15)}
+  nav ul.open{display:flex}
+  nav a{color:var(--text)!important}
+  nav a.cta{color:#fff!important;text-align:center}
+}
+@media (max-width:900px){
+  section{padding:70px 0}
+  .hero-grid,.about-grid,.robotic .grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .cards,.edu-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .breath{max-width:260px}
+  .about-card{position:static}
+  .burger{display:block}
+  nav ul{position:fixed;inset:72px 0 auto 0;background:var(--paper);flex-direction:column;padding:26px;gap:20px;display:none;box-shadow:0 20px 40px rgba(0,0,0,.15)}
+  nav ul.open{display:flex}
+  nav a{color:var(--text)!important}
+}
+/* MOTION CSS */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--accent));z-index:100}
+.hero{background:radial-gradient(1200px 700px at 78% 40%,#1f3a80 0%,var(--ink) 62%)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,70%) var(--my,40%),rgba(120,160,255,.16),transparent 60%);pointer-events:none}
+.hero h1 em{background:linear-gradient(100deg,#cfe0ff 20%,#fff 40%,#9db8ff 60%,#cfe0ff 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+@keyframes shimmer{to{background-position:-250% 0}}
+.lungs::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(255,140,160,.22),rgba(47,111,237,.12) 55%,transparent 72%);animation:glow 6s ease-in-out infinite;filter:blur(20px)}
+@keyframes glow{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;opacity:.45;animation:drift 20s ease-in-out infinite alternate}
+.blob.b1{width:420px;height:420px;background:#4b6fff;left:-120px;top:10%}
+.blob.b2{width:360px;height:360px;background:#8a5cff;right:-80px;bottom:5%;animation-delay:-6s}
+.blob.b3{width:300px;height:300px;background:#c8553d;left:40%;top:60%;opacity:.25;animation-delay:-12s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-40px) scale(1.15)}100%{transform:translate(-40px,50px) scale(.95)}}
+.hero>.wrap,.robotic>.wrap,.contact>.wrap{position:relative;z-index:1}
+.contact{position:relative;overflow:hidden}
+.marquee{background:var(--ink);color:var(--mist);overflow:hidden;white-space:nowrap;padding:16px 0;border-top:1px solid rgba(207,224,255,.12)}
+.mq{display:inline-flex;gap:0;animation:mq 38s linear infinite}
+.mq span{font-family:var(--serif);font-style:italic;font-size:1.15rem;padding:0 28px}
+.mq span::after{content:"✦";color:var(--accent);margin-left:56px;font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+.btn{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.card .ic{animation:icf 4s ease-in-out infinite}.card:nth-child(2n) .ic{animation-delay:-1.5s}.card:nth-child(3n) .ic{animation-delay:-3s}
+@keyframes icf{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(4deg)}}
+.badge{animation:icf 5s ease-in-out infinite}.badge:nth-child(2){animation-delay:-1s}.badge:nth-child(3){animation-delay:-2s}.badge:nth-child(4){animation-delay:-3s}
+.pt b{animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{text-shadow:0 0 0 rgba(207,224,255,0)}50%{text-shadow:0 0 18px rgba(207,224,255,.8)}}
+.tl::before{background:linear-gradient(var(--blue),var(--accent));transform-origin:top;transform:scaleY(var(--p,0))}
+.reveal.side{transform:translateX(-36px)}.reveal.side.in{transform:none}
+.reveal.done{transition:transform .3s,box-shadow .3s,border-color .3s,background .3s}
+.stat{transition:background .3s}.stat:hover{background:#fff}
+.edu-card b{display:inline-block;animation:icf 4s ease-in-out infinite}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.reveal{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand"><i>CB</i> Prof. Dr. Celal Buğra Sezen</a>
+    <button class="burger" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+    <nav aria-label="Ana menü">
+      <ul id="menu">
+        <li><a href="#hakkinda">Hakkında</a></li>
+        <li><a href="#hastaliklar">Hastalıklar</a></li>
+        <li><a href="#robotik">Robotik Cerrahi</a></li>
+        <li><a href="#yolculuk">Kariyer</a></li>
+        <li><a href="#egitim">Eğitim &amp; Yayın</a></li>
+        <li><a href="#iletisim" class="cta">Randevu / İletişim</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow" style="color:var(--mint)">Göğüs Cerrahisi · İstanbul</span>
+      <h1>Hayat <em>nefestir.</em></h1>
+      <div class="title">Prof. Dr. Celal Buğra Sezen</div>
+      <p class="lead">Akciğer ve göğüs duvarı hastalıklarında robotik ve minimal invaziv cerrahi. Doğru tanı, kişiye özel planlama ve güvenli tedavi.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://wa.me/905531605531" target="_blank" rel="noopener">WhatsApp ile yazın</a>
+        <a class="btn btn-ghost" href="#hastaliklar">Hastalıkları inceleyin</a>
+      </div>
+    </div>
+    <div class="lungs" aria-hidden="true">
+      <canvas id="lung"></canvas>
+      <div class="chip c1"><b>Robotik</b> cerrahi</div>
+      <div class="chip c2"><b>Uniportal</b> VATS</div>
+      <div class="chip c3"><b>Minimal</b> invaziv</div>
+    </div>
+  </div>
+  <div class="scroll-hint">Kaydırın</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq"><span>Robotik Cerrahi</span><span>Uniportal VATS</span><span>Akciğer Kanseri</span><span>Pektus</span><span>Sempatektomi</span><span>Mezotelyoma</span><span>Pnömotoraks</span><span>Minimal İnvaziv Cerrahi</span><span>Robotik Cerrahi</span><span>Uniportal VATS</span><span>Akciğer Kanseri</span><span>Pektus</span><span>Sempatektomi</span><span>Mezotelyoma</span><span>Pnömotoraks</span><span>Minimal İnvaziv Cerrahi</span></div></div>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b data-count="60" data-suffix="+">0</b><span>Ulusal ve uluslararası makale</span></div>
+    <div class="stat"><b data-count="14" data-suffix="+">0</b><span>Canlı cerrahi eğitimi</span></div>
+    <div class="stat"><b>2020</b><span>Türkiye'de ilk cerrah destekli robotik cerrahi</span></div>
+    <div class="stat"><b>2026</b><span>Profesörlük unvanı</span></div>
+  </div>
+</div>
+
+<section class="about" id="hakkinda">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="eyebrow">Hakkında</span>
+      <h2>Akademi ve ameliyathane arasında bir yaşam.</h2>
+      <p>2008'de Ankara Üniversitesi Tıp Fakültesi'nden mezun olan Prof. Dr. Celal Buğra Sezen, göğüs cerrahisi eğitimini Gazi Üniversitesi'nde tamamladı. Fransa, Amerika Birleşik Devletleri ve Çin'de aldığı ileri eğitimlerle robotik ve uniportal VATS gibi modern tekniklerde uzmanlaştı.</p>
+      <p>Yedikule Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi'nde görev yapmakta; hem hastalarına hem de genç cerrahlara bilgisini aktarmaktadır.</p>
+      <div class="badges">
+        <span class="badge">Göğüs Cerrahisi Board (2019)</span>
+        <span class="badge">Robotik Cerrahi Mentoru</span>
+        <span class="badge">ASYOD Yönetim Kurulu Üyesi</span>
+        <span class="badge">Uniportal VATS</span>
+      </div>
+    </div>
+    <aside class="about-card reveal">
+      <h3>Yaklaşımım</h3>
+      <p>Her hasta için önce doğru tanı, sonra en az travma ile en etkili tedavi.</p>
+      <ul>
+        <li>Minimal invaziv ve robotik teknikler</li>
+        <li>Multidisipliner değerlendirme</li>
+        <li>Anlaşılır ve şeffaf bilgilendirme</li>
+        <li>Kişiye özel tedavi planı</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="services" id="hastaliklar">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Hastalıklar</span>
+      <h2>Hangi konuda bilgi arıyorsunuz?</h2>
+      <p>Aşağıdaki başlıklarda hastalığın ne olduğunu, nasıl tanı konduğunu ve güncel cerrahi tedavi seçeneklerini öğrenebilirsiniz.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal"><div class="ic">🫁</div><h3>Akciğer Kanseri</h3><p>Tanı ve evrelemeden cerrahi tedavi seçeneklerine kadar süreç. Şüpheli akciğer nodülü değerlendirmesi, minimal invaziv yaklaşımlar ve kişiye özel tedavi planlaması.</p><a href="https://www.bugrasezen.com/blank">Detaylı bilgi →</a></article>
+      <article class="card reveal"><div class="ic">🦴</div><h3>Pektus Hastalığı</h3><p>Pektus ekskavatum ve pektus karinatum gibi göğüs duvarı deformitelerinde modern tanı ve cerrahi tedavi seçenekleri.</p><a href="https://www.bugrasezen.com/blank">Detaylı bilgi →</a></article>
+      <article class="card reveal"><div class="ic">💧</div><h3>Sempatektomi</h3><p>Aşırı terleme başta olmak üzere sempatik sinir sistemiyle ilişkili durumlarda, torakoskopik tekniklerle küçük kesilerden uygulanan minimal invaziv yöntem.</p><a href="https://www.bugrasezen.com/blank">Detaylı bilgi →</a></article>
+      <article class="card reveal"><div class="ic">🔬</div><h3>Mezotelyoma</h3><p>Çoğunlukla plevradan gelişen nadir bir tümör. Erken tanı, doğru evreleme ve multidisipliner değerlendirme tedavi planının temelidir.</p><a href="https://www.bugrasezen.com/blank">Detaylı bilgi →</a></article>
+      <article class="card reveal"><div class="ic">🌬️</div><h3>Pnömotoraks</h3><p>Akciğer ile göğüs duvarı arasında hava birikmesi sonucu akciğerin sönmesi. Doğru tanı ve uygun tedaviyle çoğu hastada güvenli sonuç alınır.</p><a href="https://www.bugrasezen.com/blank">Detaylı bilgi →</a></article>
+      <article class="card reveal" style="background:var(--ink);color:#fff;border-color:var(--ink)"><div class="ic">💬</div><h3>Başka bir sorunuz mu var?</h3><p style="color:rgba(255,255,255,.75)">Raporlarınızla birlikte yazın, durumunuzu birlikte değerlendirelim.</p><a href="#iletisim" style="color:var(--mint)">İletişime geçin →</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="robotic" id="robotik">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="eyebrow" style="color:var(--mint)">Robotik Cerrahi</span>
+      <h2>Türkiye'de cerrah destekli robotik cerrahinin öncülerinden.</h2>
+      <p>2020 yılında Türkiye'deki ilk cerrah destekli robotik cerrahi ameliyatını başlatan Prof. Dr. Sezen, 2021'de robotik kol teknolojisi konusunda mentorluk sertifikası almıştır.</p>
+      <p>Küçük kesilerle yapılan robotik ve videotorakoskopik (VATS) yöntemler; daha az ağrı, daha hızlı iyileşme ve daha kısa hastanede kalış için tercih edilir.</p>
+      <a class="btn btn-primary" href="#iletisim" style="margin-top:10px">Bilgi alın</a>
+    </div>
+    <div class="pts reveal">
+      <div class="pt"><b>01</b><div><h4>Robotik cerrahi</h4><span>3 boyutlu görüntü ve hassas hareket kabiliyeti</span></div></div>
+      <div class="pt"><b>02</b><div><h4>Uniportal VATS</h4><span>Tek küçük kesiden akciğer cerrahisi; Shanghai Pulmonary Hospital eğitimi</span></div></div>
+      <div class="pt"><b>03</b><div><h4>Endoskopik cerrahi</h4><span>Covidien bursuyla Fransa'da endoskopik cerrahi eğitimi</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="yolculuk">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Kariyer</span>
+      <h2>Eğitim ve kariyer yolculuğu</h2>
+    </div>
+    <div class="tl reveal" id="tl">
+      <div class="tl-item"><time>2008</time><p>Ankara Üniversitesi Tıp Fakültesi'nden mezun oldu.</p></div>
+      <div class="tl-item"><time>2009</time><p>Gazi Üniversitesi Tıp Fakültesi Göğüs Cerrahisi Anabilim Dalı'nda asistan olarak başladı.</p></div>
+      <div class="tl-item"><time>2012</time><p>Burslu olarak Fransa'da Covidien endoskopik cerrahi eğitimi aldı.</p></div>
+      <div class="tl-item"><time>2014</time><p>Harvard'a bağlı Massachusetts General Hospital'da Prof. Dr. Douglas J. Mathisen yanında çalıştı.</p></div>
+      <div class="tl-item"><time>2015</time><p>Ağrı Devlet Hastanesi'nde zorunlu hizmetini tamamladı; Eylül'de Yedikule Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi'nde çalışmaya başladı.</p></div>
+      <div class="tl-item"><time>2019</time><p>Türkiye Göğüs Cerrahisi Board'unu aldı; Shanghai Pulmonary Hospital'da Dr. Diego Rivas'tan uniportal VATS eğitimi gördü.</p></div>
+      <div class="tl-item hl"><time>2020</time><p>Doçentlik unvanını aldı. Türkiye'deki ilk cerrah destekli robotik cerrahi ameliyatını başlattı. Torasik Cerrahi Akademi eğitim platformunu kurdu.</p></div>
+      <div class="tl-more">
+        <div class="tl-item"><time>2021</time><p>Robotik kol teknolojisi konusunda mentorluk sertifikası verildi.</p></div>
+        <div class="tl-item"><time>2022</time><p>ASYOD Derneği Yönetim Kurulu üyesi oldu.</p></div>
+        <div class="tl-item"><time>2023</time><p>Çin'deki Master Class sempozyumunda konuşmacı olarak davet edildi ve cerrah destekli robotik cerrahiyi anlattı. Beijing Üniversitesi'nde Göğüs Cerrahisi Master Class eğitimine katıldı. 2. Shanghai Pulmonoloji Sempozyumu'na konuşmacı olarak davet edildi.</p></div>
+      </div>
+      <div class="tl-item hl"><time>2026</time><p>Sağlık Bilimleri Üniversitesi'nde Profesör unvanını aldı.</p></div>
+    </div>
+    <button class="btn btn-dark tl-btn" id="tlbtn">Tümünü göster</button>
+  </div>
+</section>
+
+<section class="edu" id="egitim">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Eğitim &amp; Yayın</span>
+      <h2>Bilgiyi paylaşmak, tedavinin parçası.</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal"><b>14+</b><h3>Canlı cerrahi eğitimi</h3><p>2020'de kurulan Torasik Cerrahi Akademi platformu aracılığıyla cerrahlara yönelik canlı ameliyat eğitimleri.</p></div>
+      <div class="edu-card reveal"><b>60+</b><h3>Bilimsel makale</h3><p>Ulusal ve uluslararası dergilerde yayımlanmış çalışmalar.</p></div>
+      <div class="edu-card reveal"><b>▶</b><h3>YouTube kanalı</h3><p>Hastalıklar ve ameliyatlar hakkında bilgilendirici videolar. <a href="https://youtube.com/c/bugrasezen" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">Kanala git →</a></p></div>
+    </div>
+    <p class="reveal" style="margin-top:28px;color:var(--muted)">Yayın ve kitap listesi için <a href="https://www.bugrasezen.com/yayinlar" style="color:var(--teal);font-weight:600">yayınlar sayfasını</a> ziyaret edebilirsiniz.</p>
+  </div>
+</section>
+
+<section class="contact" id="iletisim">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="eyebrow" style="color:var(--mint)">İletişim</span>
+      <h2>Randevu ve bilgi için yazın.</h2>
+      <p>Mesajınızı ve varsa tetkik sonuçlarınızı iletin, en kısa sürede dönüş yapılsın.</p>
+      <div class="info">
+        <div><span class="i">📍</span><span><small>Adres</small>Yedikule Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi<br>Zeytinburnu / İstanbul<br><a href="https://www.google.com/maps/search/?api=1&query=Yedikule+G%C3%B6%C4%9F%C3%BCs+Hastal%C4%B1klar%C4%B1+Hastanesi" target="_blank" rel="noopener" style="color:var(--mint)">Haritada aç →</a></span></div>
+        <div><span class="i">📞</span><span><small>Telefon / WhatsApp</small><a href="tel:+905531605531">+90 553 160 55 31</a></span></div>
+      </div>
+    </div>
+    <form class="reveal" id="form">
+      <div><label for="n">Ad Soyad</label><input id="n" required autocomplete="name"></div>
+      <div><label for="p">Telefon</label><input id="p" type="tel" required autocomplete="tel"></div>
+      <div><label for="m">Mesajınız</label><textarea id="m" required></textarea></div>
+      <button class="btn btn-primary" type="submit">WhatsApp ile gönder</button>
+      <small>Mesajınız WhatsApp üzerinden iletilir. Acil durumlarda 112'yi arayın. Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; muayene ve tanı yerine geçmez.</small>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Prof. Dr. Celal Buğra Sezen</span>
+    <div class="social">
+      <a href="https://youtube.com/c/bugrasezen" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.linkedin.com/in/bugrasezen/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/profdrbugrasezen/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/905531605531" target="_blank" rel="noopener" aria-label="WhatsApp ile iletişim">💬</a>
+
+<dialog class="dz" id="dz" aria-labelledby="dzt">
+  <div class="dz-head"><button class="dz-x" id="dzx" aria-label="Kapat">×</button><h2 id="dzt"></h2><p id="dzl"></p></div>
+  <div class="dz-body" id="dzb"></div>
+  <div class="dz-foot"><small>Bu bilgiler genel bilgilendirme amaçlıdır; muayene ve tanı yerine geçmez. Kişisel durumunuz için bir hekime başvurun.</small><a class="btn btn-primary" href="#iletisim" id="dzc">Soru sormak için yazın</a></div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const D={
+'akciger-kanseri':{t:'Akciğer Kanseri',l:'Erken tanı, doğru evreleme ve kişiye özel tedavi planı; sürecin her adımını anlaşılır biçimde öğrenin.',
+ s:[
+ ['Akciğer kanseri nedir?','Akciğer dokusundaki hücrelerin kontrolsüz çoğalmasıyla oluşan tümördür. Büyük çoğunluğu "küçük hücreli dışı" akciğer kanseri, daha az bir kısmı ise "küçük hücreli" akciğer kanseridir. İkisinin seyri ve tedavisi birbirinden farklıdır; bu nedenle doku tanısı çok önemlidir.'],
+ ['Risk faktörleri',['Sigara kullanımı en önemli nedendir; pasif içicilik de riski artırır','Asbest, radon ve bazı mesleki kimyasallara maruziyet','Ailede akciğer kanseri öyküsü, daha önce geçirilmiş akciğer hastalıkları','Hiç sigara içmeyenlerde de görülebilir']],
+ ['Belirtiler','Erken evrede çoğu zaman belirti vermez ve tesadüfen çekilen bir filmde fark edilir. Aşağıdaki şikâyetler uzun sürerse değerlendirme gerekir:',
+  ['Üç haftadan uzun süren öksürük veya mevcut öksürüğün değişmesi','Kanlı balgam','Nefes darlığı, tekrarlayan akciğer enfeksiyonları','Göğüs, sırt veya omuz ağrısı','Ses kısıklığı, nedeni açıklanamayan kilo kaybı']],
+ ['Tanı nasıl konur?',['Akciğer grafisi ve toraks bilgisayarlı tomografisi (BT)','PET-BT ile tümörün yayılımının değerlendirilmesi','Bronkoskopi, iğne biyopsisi veya EBUS ile doku örneği alınması','Gerekirse mediastinoskopi ve beyin MR gibi ek tetkikler','Solunum fonksiyon testi ile cerrahiye uygunluğun belirlenmesi']],
+ ['Tedavi seçenekleri','Tedavi; evre, hücre tipi, genel sağlık durumu ve hastanın tercihine göre belirlenir. Karar, göğüs cerrahisi, onkoloji, radyasyon onkolojisi ve diğer branşların katıldığı multidisipliner değerlendirmeyle verilir.',
+  ['Erken evrede cerrahi: lobektomi, segmentektomi veya wedge rezeksiyon','Robotik, VATS veya uniportal VATS gibi minimal invaziv teknikler; küçük kesiler, daha az ağrı ve daha hızlı toparlanma sağlayabilir','Kemoterapi, radyoterapi, hedefe yönelik ilaçlar ve immünoterapi (gerektiğinde cerrahiyle birlikte)']],
+ ['Akciğerde nodül (gölge) bulundu, kanser midir?','Akciğerde saptanan her nodül kanser değildir. Boyutu, görünümü, risk faktörleriniz ve zaman içindeki değişimi birlikte değerlendirilir. Bazı nodüller yalnızca takip edilir, bazılarında ileri tetkik veya biyopsi gerekir.']
+ ],
+ f:[['Ameliyat olursam her zaman akciğerin tamamı mı alınır?','Hayır. Tümörün yeri ve büyüklüğüne göre sadece bir lob, bir segment ya da daha küçük bir parça çıkarılabilir. Amaç, tümörü tamamen çıkarırken mümkün olduğunca sağlıklı akciğer dokusunu korumaktır.'],
+ ['Ameliyat sonrası ne zaman normal hayata dönülür?','Süre; yapılan ameliyatın türüne, kişinin genel durumuna ve eşlik eden hastalıklara göre değişir. Minimal invaziv yöntemlerde genellikle toparlanma daha hızlıdır. Kişisel takvim muayenede netleşir.'],
+ ['Sigarayı bırakmak hâlâ faydalı mı?','Evet. Tanı sonrasında bile sigarayı bırakmak, ameliyat sonrası komplikasyon riskini azaltır ve tedaviye yanıtı olumlu etkileyebilir.']]},
+'pektus':{t:'Pektus Hastalığı',l:'Göğüs duvarı deformiteleri: pektus ekskavatum ve pektus karinatum.',
+ s:[
+ ['Pektus nedir?','Göğüs kafesinin kemik ve kıkırdak yapısının farklı gelişmesiyle oluşan deformitelerdir. Pektus ekskavatum, göğüs ön duvarının içeri çökmesi (huni göğüs); pektus karinatum ise dışa doğru çıkıntı yapması (güvercin göğsü) olarak görülür.'],
+ ['Ne zaman ortaya çıkar?','Çoğunlukla doğumda ya da çocuklukta fark edilir ve ergenlik döneminde, büyüme atağıyla birlikte belirginleşebilir. Ailede benzer öykü olabilir.'],
+ ['Belirtiler',['Görünüm nedeniyle yaşanan özgüven ve psikososyal sorunlar','Egzersiz sırasında çabuk yorulma ve nefes darlığı','Çarpıntı veya göğüs ağrısı','Bazı hastalarda hiçbir fiziksel şikâyet olmaması']],
+ ['Değerlendirme',['Fizik muayene ve deformitenin ciddiyetinin ölçülmesi','Göğüs BT ile çöküntü derecesinin (ör. Haller indeksi) hesaplanması','Solunum fonksiyon testleri, EKG ve gerekirse ekokardiyografi']],
+ ['Tedavi seçenekleri','Her hasta için karar kişiye özel verilir. Hafif ve şikâyetsiz olgularda izlem ve egzersiz yeterli olabilir.',
+  ['Pektus ekskavatum: minimal invaziv Nuss yöntemi (göğüs içine özel bir bar yerleştirilir) veya açık yöntemler','Bar genellikle birkaç yıl sonra çıkarılır','Pektus karinatum: koruyucu korse (brace) tedavisi veya cerrahi düzeltme','Ameliyat zamanlaması, yaşa ve deformitenin gelişimine göre planlanır']],
+ ['Olası riskler','Her cerrahide olduğu gibi ağrı, enfeksiyon, kanama, akciğer çevresinde hava veya sıvı birikmesi ve bar kaymasına bağlı sorunlar gibi riskler vardır. Bunlar ameliyat öncesinde ayrıntılı olarak konuşulur.']
+ ],
+ f:[['Pektus yalnızca estetik bir sorun mudur?','Her zaman değil. Bazı hastalarda yalnızca görünüm sorunu olabilir, bazılarında egzersiz toleransında azalma gibi fiziksel bulgular da eşlik eder. Değerlendirme bu ayrımı netleştirir.'],
+ ['Ameliyat sonrası ağrı olur mu?','İlk günlerde ağrı beklenir ve ağrı kontrolü ameliyat planının önemli bir parçasıdır. Yöntem ve hastaya göre değişir.'],
+ ['Barlar ne zaman çıkarılır?','Genellikle birkaç yıl sonra, düzeltmenin yerleşmesinin ardından çıkarılır. Süreyi sizin durumunuza göre belirleriz.']]},
+'sempatektomi':{t:'Sempatektomi',l:'Aşırı terleme (hiperhidrozis) için minimal invaziv, torakoskopik tedavi.',
+ s:[
+ ['Aşırı terleme nedir?','Vücudun ısı kontrolü için gerekenden fazla terlemesidir. Genellikle eller, koltuk altı, ayaklar ve yüzde görülür. Günlük yaşamı, sosyal ve iş hayatını belirgin biçimde etkileyebilir.'],
+ ['Sempatektomi nedir?','Terlemeyi uyaran sempatik sinir zincirinin ilgili bölümünün torakoskopik yöntemle kesilmesi, klipslenmesi veya yakılmasıdır. Genellikle göğüs duvarında küçük kesilerle, kameralı sistemle yapılır.'],
+ ['Kimlere uygundur?',['Özellikle el terlemesi olan ve diğer tedavilerden yeterli fayda görmeyen hastalara','Yüz kızarması gibi sempatik sistemle ilişkili bazı durumlarda seçilmiş hastalara','Ameliyat öncesi mutlaka ayrıntılı değerlendirme yapılır']],
+ ['Önce denenebilecek tedaviler',['Alüminyum klorürlü özel antiperspirantlar','İyontoforez cihazı','Terlemeyi azaltan ilaçlar','Botulinum toksini uygulamaları']],
+ ['Ameliyat süreci','Genel anestezi altında yapılır. Çoğu hastada hastanede kalış kısadır; birkaç gün içinde günlük yaşama dönülür. Ayrıntılı süre kişiye göre değişir.'],
+ ['Olası yan etkiler ve riskler','Sempatektomi sonrası en sık görülen durum, vücudun başka bölgelerinde (sırt, karın, bacak) terlemenin artması olan "kompansatuvar terleme"dir. Bunun şiddeti kişiden kişiye değişir; ameliyat kararı alınmadan önce bu ihtimal mutlaka konuşulmalıdır. Nadir olarak akciğer çevresinde hava birikmesi (pnömotoraks), kanama veya göz kapağı düşüklüğü (Horner sendromu) görülebilir.']
+ ],
+ f:[['Terleme tamamen geçer mi?','El terlemesinde ameliyatın başarı oranı yüksektir; ancak sonuç hastaya göre değişir ve her hastada tam çözüm garanti edilemez.'],
+ ['Kompansatuvar terleme geçici mi?','Bir kısmı zamanla azalabilir, bir kısmı kalıcı olabilir. Bu nedenle ameliyat kararı bilinçli olarak verilmelidir.'],
+ ['Ameliyat izi kalır mı?','Kesiler küçüktür; izler genellikle zamanla belirsizleşir.']]},
+'mezotelyoma':{t:'Mezotelyoma',l:'Akciğeri çevreleyen plevra zarından gelişen nadir bir tümör.',
+ s:[
+ ['Mezotelyoma nedir?','Çoğunlukla akciğeri saran plevra zarından köken alan nadir bir tümördür. Daha seyrek olarak karın zarından (periton) da gelişebilir.'],
+ ['Nedenleri','En önemli neden asbest lifleriyle temastır. Maruziyet ile hastalığın ortaya çıkması arasında genellikle onlarca yıl geçebilir. Bu yüzden mesleki öykünüzü doktorunuza mutlaka anlatın (inşaat, tersane, izolasyon, madencilik, bazı bölgelerde doğal asbest içeren toprak ve yapılar).'],
+ ['Belirtiler',['Giderek artan nefes darlığı','Göğüs veya sırt ağrısı','Plevral efüzyon (akciğer çevresinde sıvı birikmesi)','Kilo kaybı, halsizlik, öksürük']],
+ ['Tanı nasıl konur?',['Toraks BT ve PET-BT','Plevral sıvı örneği (torakosentez)','Kamerayla (VATS) plevradan biyopsi alınması; kesin tanı için çoğu zaman gerekir','Hücre tipinin (epitelyoid, sarkomatoid, bifazik) belirlenmesi']],
+ ['Tedavi yaklaşımı','Tedavi evre, hücre tipi ve genel duruma göre çok yönlü (multidisipliner) planlanır.',
+  ['Seçilmiş hastalarda cerrahi yaklaşımlar (plevrektomi/dekortikasyon veya daha kapsamlı ameliyatlar)','Kemoterapi ve immünoterapi','Radyoterapi','Sıvı birikimi ve ağrı gibi şikâyetleri hafifleten destekleyici ve girişimsel işlemler']],
+ ['Neden erken başvurmak önemli?','Hastalık nadir olduğundan tanıda gecikme yaşanabilir. Asbest maruziyeti öyküsü olanlarda inatçı nefes darlığı ve plevral sıvı varsa vakit kaybetmeden uzman değerlendirmesi önerilir.']
+ ],
+ f:[['Asbest maruziyeti olan herkes mezotelyoma olur mu?','Hayır. Risk artar ama maruz kalan herkeste hastalık gelişmez.'],
+ ['Cerrahi herkese uygun mu?','Hayır. Yalnızca seçilmiş hastalarda uygundur. Karar tümör konseyi gibi bir multidisipliner değerlendirmeyle verilir.']]},
+'pnomotoraks':{t:'Pnömotoraks',l:'Akciğer ile göğüs duvarı arasında hava birikmesi sonucu akciğerin sönmesi.',
+ s:[
+ ['Pnömotoraks nedir?','Akciğer ile göğüs duvarı arasındaki boşluğa (plevral aralık) hava dolması ve akciğerin kısmen veya tamamen sönmesidir. "Akciğer sönmesi" olarak da bilinir.'],
+ ['Türleri',['Primer spontan pnömotoraks: Altta yatan belirgin bir akciğer hastalığı yokken, çoğunlukla genç, uzun boylu ve zayıf kişilerde; sigara riski artırır','Sekonder pnömotoraks: KOAH, kist hastalıkları gibi akciğer hastalıklarına bağlı','Travmatik pnömotoraks: Göğüs travması veya girişimler sonrası']],
+ ['Belirtiler',['Ani başlayan, batıcı göğüs veya omuz ağrısı','Nefes darlığı','Öksürük, çarpıntı']],
+ ['Acil durum uyarısı','Ani gelişen şiddetli nefes darlığı, dudaklarda morarma veya bayılma hissi varsa hemen acile başvurun ya da 112\'yi arayın.'],
+ ['Tanı','Akciğer grafisi çoğu zaman yeterlidir. Gerektiğinde toraks BT ile altta yatan neden (bül, kist vb.) araştırılır.'],
+ ['Tedavi seçenekleri',['Küçük ve belirtisiz olgularda gözlem ve oksijen desteği','İğne ile hava aspirasyonu','Göğüs tüpü (tüp torakostomi) takılması','Tekrarlayan veya uzayan hava kaçağı olan olgularda VATS ile bül/hava kaçağı bölgesinin çıkarılması ve plevral yapıştırma (plörodez)']],
+ ['Tekrarlama ve önlem','Pnömotoraks tekrarlayabilir. Birden fazla atak, mesleki riskler (pilotluk, dalgıçlık) veya uzamış hava kaçağı varsa cerrahi önerilebilir. Tedavi sonrası uçak yolculuğu ve dalış için doktorunuzun iznini alın. Sigarayı bırakmak tekrar riskini azaltır.']
+ ],
+ f:[['Pnömotoraks kendiliğinden geçer mi?','Küçük olgularda hava zamanla emilebilir; ancak bu karar mutlaka bir hekim tarafından, izlem eşliğinde verilmelidir.'],
+ ['Tekrar eder mi?','Evet, bazı hastalarda tekrarlayabilir. Cerrahi tedavi tekrar riskini belirgin biçimde azaltır.'],
+ ['Göğüs tüpü ne kadar kalır?','Hava kaçağı durana ve akciğer tam genleşene kadar; süre hastadan hastaya değişir.']]}
+};
+const dz=document.getElementById('dz');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function block(a){return a.map(x=>Array.isArray(x)?'<ul>'+x.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>':'<p>'+esc(x)+'</p>').join('')}
+function openD(k,push=true){const d=D[k];if(!d)return;
+ document.getElementById('dzt').textContent=d.t;document.getElementById('dzl').textContent=d.l;
+ let h='';for(const s of d.s){const warn=s[0].startsWith('Acil');
+  if(warn){h+='<div class="dz-note"><b>'+esc(s[0])+':</b> '+esc(s[1])+'</div>';continue}
+  h+='<div class="dz-sec"><h3>'+esc(s[0])+'</h3>'+block(s.slice(1))+'</div>'}
+ h+='<div class="dz-sec dz-faq"><h3>Sık sorulan sorular</h3>'+d.f.map(q=>'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join('')+'</div>';
+ document.getElementById('dzb').innerHTML=h;document.getElementById('dzb').scrollTop=0;
+ if(!dz.open)dz.showModal();
+ if(push&&location.hash!=='#'+k)history.replaceState(null,'','#'+k);}
+function closeD(){if(dz.open)dz.close();if(D[location.hash.slice(1)])history.replaceState(null,'','#hastaliklar')}
+document.getElementById('dzx').onclick=closeD;
+dz.addEventListener('click',e=>{if(e.target===dz)closeD()});
+dz.addEventListener('cancel',()=>{if(D[location.hash.slice(1)])history.replaceState(null,'','#hastaliklar')});
+document.getElementById('dzc').onclick=()=>{dz.close()};
+const map={'Akciğer Kanseri':'akciger-kanseri','Pektus Hastalığı':'pektus','Sempatektomi':'sempatektomi','Mezotelyoma':'mezotelyoma','Pnömotoraks':'pnomotoraks'};
+document.querySelectorAll('.card').forEach(c=>{const k=map[c.querySelector('h3').textContent];if(!k)return;
+ const a=c.querySelector('a');a.href='#'+k;a.addEventListener('click',e=>{e.preventDefault();openD(k)});
+ c.style.cursor='pointer';c.addEventListener('click',e=>{if(e.target!==a){openD(k)}})});
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(D[k])openD(k,false)});
+if(D[location.hash.slice(1)])openD(location.hash.slice(1),false);
+
+/* HERO LUNG 3D */
+(()=>{
+const cv=document.getElementById('lung');
+if(!window.THREE||!cv)return;
+const T=THREE;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.outputEncoding=T.sRGBEncoding;
+const scene=new T.Scene();
+const cam=new T.PerspectiveCamera(32,1,0.1,60);
+scene.add(new T.AmbientLight(0xbfd0ff,0.55));
+const key=new T.DirectionalLight(0xfff0e0,1.5);key.position.set(-3,4,6);scene.add(key);
+const fill=new T.DirectionalLight(0x6f94ff,0.7);fill.position.set(5,-1,3);scene.add(fill);
+const rim=new T.DirectionalLight(0xff9ab0,0.9);rim.position.set(0,2,-6);scene.add(rim);
+
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const hash=(x,y,z)=>{const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+function vn(x,y,z){const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=x-xi,yf=y-yi,zf=z-zi;
+ const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf);
+ return lerp(lerp(lerp(hash(xi,yi,zi),hash(xi+1,yi,zi),u),lerp(hash(xi,yi+1,zi),hash(xi+1,yi+1,zi),u),v),
+  lerp(lerp(hash(xi,yi,zi+1),hash(xi+1,yi,zi+1),u),lerp(hash(xi,yi+1,zi+1),hash(xi+1,yi+1,zi+1),u),v),w)}
+
+function lungGeo(left){
+ const g=new T.SphereGeometry(1,120,120);
+ const pos=g.attributes.position,n=pos.count,col=new Float32Array(n*3);
+ const W=left?.55:.62;
+ for(let i=0;i<n;i++){
+  const px=pos.getX(i),py=pos.getY(i),pz=pos.getZ(i);
+  const u=(py+1)/2;
+  const wf=u<.35?.8+.2*(u/.35):1-.74*Math.pow((u-.35)/.65,1.5);
+  let x=px*W*wf*(px<0?.42:1),y=py*1.3,z=pz*.82*wf;
+  const hm=sm(0,-.7,px);
+  x+=.2*Math.exp(-((y-.2)*(y-.2)/.12+z*z/.2))*hm;                // hilum
+  y+=.3*sm(-.5,-1,py)*(1-Math.min(1,Math.hypot(px,pz)*1.2));      // diaphragm concavity
+  if(left)x+=.34*Math.exp(-((y+.3)*(y+.3)/.15))*sm(.1,.8,pz)*hm;  // cardiac notch
+  const go=y+1.15*z-.02;
+  const gO=Math.exp(-(go*go)/.005);
+  let gH=0;if(!left){const gh=y-.4;gH=Math.exp(-(gh*gh)/.004)*sm(-.1,.3,z)}
+  const gr=Math.max(gO,gH);
+  const nb=vn(x*3+5,y*3,z*3)*.05+vn(x*9,y*9,z*9)*.012-.035-.07*gr;
+  x*=1+nb;y*=1+nb;z*=1+nb;
+  pos.setXYZ(i,x,y,z);
+  // colour
+  let base;
+  if(go<0)base=[.82,.38,.44];else if(!left&&y<=.4)base=[.9,.46,.5];else base=[.93,.54,.55];
+  const m=vn(x*5+9,y*5,z*5)*.35+vn(x*14,y*14,z*14)*.15;
+  let k=.7+m*.55;
+  if(vn(x*18+3,y*18,z*18)>.8)k*=.78;
+  k*=1-.4*gr;
+  col[i*3]=Math.min(1,base[0]*k);
+  col[i*3+1]=Math.min(1,base[1]*k);
+  col[i*3+2]=Math.min(1,(base[2]+Math.max(0,-z)*.08)*k);
+ }
+ g.setAttribute('color',new T.BufferAttribute(col,3));
+ g.computeVertexNormals();
+ const nr=g.attributes.normal,map=new Map();
+ for(let i=0;i<n;i++){const k=pos.getX(i).toFixed(4)+','+pos.getY(i).toFixed(4)+','+pos.getZ(i).toFixed(4);let a=map.get(k);if(!a){a=[];map.set(k,a)}a.push(i)}
+ map.forEach(a=>{if(a.length<2)return;let sx=0,sy=0,sz=0;for(const i of a){sx+=nr.getX(i);sy+=nr.getY(i);sz+=nr.getZ(i)}const l=Math.hypot(sx,sy,sz)||1;for(const i of a)nr.setXYZ(i,sx/l,sy/l,sz/l)});
+ return g;
+}
+const lungMat=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.4,metalness:0,clearcoat:.75,clearcoatRoughness:.28});
+const model=new T.Group();scene.add(model);
+const rLung=new T.Mesh(lungGeo(false),lungMat);rLung.position.set(-.7,0,0);
+const lLung=new T.Mesh(lungGeo(true),lungMat);lLung.position.set(.7,0,0);
+model.add(rLung,lLung);
+
+// airway
+const airMat=new T.MeshStandardMaterial({color:0xf3e6d2,roughness:.5});
+const tube=(pts,r,mat,seg=28)=>new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),seg,r,14,false),mat);
+model.add(tube([[0,2.05,-.05],[0,1.4,-.05],[0,.78,-.05]],.1,airMat));
+for(let i=0;i<13;i++){const t=new T.Mesh(new T.TorusGeometry(.108,.017,10,28),airMat);t.position.set(0,2.0-i*.095,-.05);t.rotation.x=Math.PI/2;model.add(t)}
+for(const s of [-1,1]){
+ model.add(tube([[0,.78,-.05],[s*.16,.6,-.05],[s*.36,.4,-.02],[s*.52,.3,0]],.072,airMat));
+ model.add(tube([[s*.36,.4,-.02],[s*.5,.58,.02],[s*.62,.72,.04]],.044,airMat,16));
+ model.add(tube([[s*.42,.35,-.02],[s*.56,.12,.02],[s*.66,-.1,.04]],.044,airMat,16));
+ model.add(tube([[s*.04,.95,.14],[s*.2,.6,.18],[s*.4,.38,.14],[s*.55,.28,.1]],.05,new T.MeshStandardMaterial({color:0x4d6fb0,roughness:.5})));
+ model.add(tube([[s*.1,.5,.2],[s*.28,.25,.16],[s*.5,.12,.1]],.04,new T.MeshStandardMaterial({color:0xb23a48,roughness:.5}),18));
+}
+model.position.y=-.35;
+
+// floating motes
+const N=140,pp=new Float32Array(N*3);
+for(let i=0;i<N;i++){const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),r=2.4+Math.random()*1.8;pp[i*3]=r*Math.sin(b)*Math.cos(a);pp[i*3+1]=r*Math.cos(b)*.9;pp[i*3+2]=r*Math.sin(b)*Math.sin(a)}
+const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));
+const motes=new T.Points(pg,new T.PointsMaterial({color:0xcfe0ff,size:.045,transparent:true,opacity:.65,blending:T.AdditiveBlending,depthWrite:false}));
+scene.add(motes);
+
+function resize(){const r=cv.getBoundingClientRect();if(!r.width)return;renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;
+ const fitW=3.7,fitH=3.7,t=Math.tan(cam.fov*Math.PI/360);
+ const d=Math.max(fitH/(2*t),fitW/cam.aspect/(2*t));cam.position.set(0,.25,d);cam.lookAt(0,.25,0);cam.updateProjectionMatrix()}
+resize();addEventListener('resize',resize);
+let mx=0,my=0,tx=0,ty=0,drag=false,dx=0,vis=true;
+document.querySelector('.hero').addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+cv.addEventListener('pointerdown',e=>{drag=true;dx=e.clientX});
+addEventListener('pointerup',()=>drag=false);
+let userRot=0;
+cv.addEventListener('pointermove',e=>{if(drag){userRot+=(e.clientX-dx)*.01;dx=e.clientX}});
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+const clock=new T.Clock();
+function frame(){
+ requestAnimationFrame(frame);if(!vis)return;
+ const t=reduce?0:clock.getElapsedTime();
+ tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
+ model.rotation.y=Math.sin(t*.4)*.55+tx*.5+userRot;
+ model.rotation.x=.06+ty*.2;
+ model.position.y=-.35+Math.sin(t*.9)*.05;
+ const b=Math.sin(t*1.1)*.5+.5;
+ rLung.scale.set(-(1+.025*b),1+.035*b,1+.025*b);
+ lLung.scale.set(1+.025*b,1+.035*b,1+.025*b);
+ motes.rotation.y=t*.06;motes.rotation.x=Math.sin(t*.2)*.1;
+ renderer.render(scene,cam);
+}
+frame();
+})();
+
+const h=document.querySelector('header');
+const onS=()=>h.classList.toggle('scrolled',scrollY>40);onS();addEventListener('scroll',onS,{passive:true});
+const b=document.querySelector('.burger'),m=document.getElementById('menu');
+b.onclick=()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+m.addEventListener('click',e=>{if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded',false)}});
+document.getElementById('tlbtn').onclick=function(){const t=document.getElementById('tl');t.classList.toggle('open');this.textContent=t.classList.contains('open')?'Daha az göster':'Tümünü göster'};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count,s=el.dataset.suffix||'';let t0=null;
+const step=t=>{t0??=t;const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);co.unobserve(el)}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+document.getElementById('form').onsubmit=e=>{e.preventDefault();
+const g=id=>document.getElementById(id).value.trim();
+const t=`Merhaba, ben ${g('n')}. Telefon: ${g('p')}\n\n${g('m')}`;
+window.open('https://wa.me/905531605531?text='+encodeURIComponent(t),'_blank','noopener');};
+/* MOTION */
+(()=>{
+const prog=document.getElementById('prog'),tl=document.getElementById('tl');
+[['.hero',['b1','b2','b3']],['.robotic',['b2','b3']],['.contact',['b1','b3']]].forEach(([s,cl])=>{const el=document.querySelector(s);cl.forEach(c=>{const d=document.createElement('div');d.className='blob '+c;el.prepend(d)})});
+document.querySelectorAll('.cards,.edu-grid,.pts,.badges,.stats-grid').forEach(p=>[...p.children].forEach((c,i)=>{c.classList.add('reveal');c.style.transitionDelay=i*90+'ms'}));
+tl.querySelectorAll('.tl-item').forEach(i=>i.classList.add('reveal','side'));
+const io2=new T_IO();function T_IO(){return new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');setTimeout(()=>{e.target.classList.add('done');e.target.style.transitionDelay=''},1200);io2.unobserve(e.target)}}),{threshold:.12})}
+document.querySelectorAll('.reveal').forEach(el=>io2.observe(el));
+const onS=()=>{const mx=document.documentElement.scrollHeight-innerHeight;prog.style.width=(scrollY/mx*100)+'%';
+ const r=tl.getBoundingClientRect();tl.style.setProperty('--p',Math.min(1,Math.max(0,(innerHeight*.7-r.top)/r.height)));
+ document.querySelectorAll('.blob').forEach((b,i)=>b.style.translate='0 '+(scrollY*.05*(i%2?-1:1))+'px')};
+addEventListener('scroll',onS,{passive:true});onS();
+document.querySelectorAll('.card,.edu-card,.pt').forEach(c=>{
+ c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-6px)`});
+ c.addEventListener('mouseleave',()=>c.style.transform='')});
+const hero=document.querySelector('.hero');
+hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
+})();
+</script>
+</body>
+</html>
