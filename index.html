@@ -210,6 +210,10 @@ form small{color:var(--muted);font-size:.78rem}
 
 footer{background:#060c1e;color:rgba(255,255,255,.6);padding:36px 0;font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .wrap.credit{display:block}
+footer .credit{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:.8rem}
+footer .credit a{color:rgba(255,255,255,.85);text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+footer .credit a:hover{color:var(--mint)}
 .social{display:flex;gap:18px}
 .social a{text-decoration:none;color:#fff;opacity:.8}
 .social a:hover{opacity:1;color:var(--mint)}
@@ -264,7 +268,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 @media (max-width:600px){.pub-tools{grid-template-columns:1fr 1fr}.pub-tools input{grid-column:1/-1}.book-grid{gap:12px}.book{padding:12px}}
 
 /* CAREER PHOTOS */
-.about-card .portrait{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top;border-radius:16px;margin-bottom:22px;display:block}
+.about-card .portrait{width:168px;height:168px;aspect-ratio:1/1;object-fit:cover;object-position:50% 8%;border-radius:50%;margin:0 0 24px;display:block;border:3px solid rgba(143,207,255,.55);box-shadow:0 0 0 8px rgba(143,207,255,.08)}
 .tl-item img{display:block;width:100%;max-width:360px;border-radius:14px;margin-top:12px;box-shadow:0 14px 30px -18px rgba(12,22,51,.5)}
 .gal-wrap{margin-top:60px;min-width:0}
 .gal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
@@ -592,6 +596,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       <a data-i="s127" href="https://www.instagram.com/profdrbugrasezen/" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
+  <div class="wrap credit" data-i="s129">Tasarım ve yazılım: <a href="https://dsmedikalyazilim.com" target="_blank" rel="noopener">DS Medikal Yazılım</a> · 2026</div>
 </footer>
 
 <a data-ia="aria-label=a40" class="fab" href="https://wa.me/905531605531" target="_blank" rel="noopener" aria-label="WhatsApp ile iletişim"><svg viewBox="0 0 48 48" width="28" height="28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h32a2 2 0 0 1 2 2v19a2 2 0 0 1-2 2H23l-8 7v-7H8a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z"/></svg></a>
