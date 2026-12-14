@@ -220,7 +220,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.breath *{animation:none!important}html{scroll-behavior:auto}}
 
-@media (max-width:1060px){
+@media (max-width:1200px){
   .burger{display:block}
   nav ul{position:fixed;inset:72px 0 auto 0;background:var(--paper);flex-direction:column;padding:26px;gap:20px;display:none;box-shadow:0 20px 40px rgba(0,0,0,.15)}
   nav ul.open{display:flex}
@@ -310,6 +310,54 @@ dialog#lb{background:transparent;box-shadow:none;width:auto;max-width:96vw;overf
 .acc-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s ease,opacity .4s ease;margin-top:50px}
 .acc-sec.collapsed .acc-body{grid-template-rows:0fr;opacity:0;margin-top:0;pointer-events:none}
 .acc-body>.acc-in{overflow:hidden;min-height:0}
+
+/* LANGUAGE PICKER */
+.lang{position:relative}
+.lang-btn{display:inline-flex;align-items:center;gap:7px;background:none;border:1px solid rgba(255,255,255,.38);color:rgba(255,255,255,.92);font:inherit;font-size:.8rem;font-weight:600;letter-spacing:.07em;padding:8px 13px;border-radius:999px;cursor:pointer;min-height:40px;transition:border-color .2s,color .2s,background .2s}
+.lang-btn svg{width:18px;height:18px;flex:none}
+.lang-btn:hover{border-color:var(--mint);color:#fff}
+header.scrolled .lang-btn{color:var(--ink);border-color:var(--line)}
+header.scrolled .lang-btn:hover{border-color:var(--blue);color:var(--blue)}
+.lang-menu{position:absolute;top:calc(100% + 12px);right:0;min-width:178px;list-style:none;padding:6px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 26px 60px -22px rgba(12,22,51,.5);display:none;z-index:5}
+.lang.open .lang-menu{display:block}
+.lang-menu button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:start;padding:11px 14px;border:0;background:none;font:inherit;font-size:.95rem;color:var(--text);border-radius:10px;cursor:pointer;min-height:44px}
+.lang-menu button small{font-size:.7rem;letter-spacing:.1em;color:var(--muted)}
+.lang-menu button:hover{background:#eef3ff}
+.lang-menu button[aria-selected=true]{color:var(--blue);font-weight:600}
+nav ul{gap:22px}
+html:not([lang=tr]) nav ul{gap:18px}
+html:not([lang=tr]) nav a{font-size:.86rem}
+body{overflow-wrap:break-word}
+/* RTL (Arabic) */
+html[lang=ar]{--serif:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic","Times New Roman",serif;--sans:"Segoe UI","Noto Sans Arabic","Geeza Pro",Tahoma,Arial,sans-serif}
+html[lang=ar] *{letter-spacing:0!important}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] h4{line-height:1.35}
+html[dir=rtl] #prog{left:auto;right:0}
+html[dir=rtl] .dz-x{right:auto;left:18px}
+html[dir=rtl] .dz-sec li::before{left:auto;right:15px}
+html[dir=rtl] .dz-sec li{padding:10px 38px 10px 14px}
+html[dir=rtl] .dz-head p,html[dir=rtl] .dz-head h2{padding-inline-start:0;padding-inline-end:44px}
+html[dir=rtl] .dz-faq summary{text-align:start}
+html[dir=rtl] .tl{padding-left:0;padding-right:34px}
+html[dir=rtl] .tl::before{left:auto;right:7px}
+html[dir=rtl] .tl-item::before{left:auto;right:-34px}
+html[dir=rtl] .tl-item time{direction:ltr;unicode-bidi:isolate;display:inline-block}
+html[dir=rtl] .lang-menu{right:auto;left:0}
+html[dir=rtl] .gbtn{margin-left:0;margin-right:8px}
+html[dir=rtl] .fab{right:auto;left:20px}
+html[dir=rtl] .stat{border-right:0;border-left:1px solid var(--line)}
+@media (max-width:1200px){
+ .lang-li{display:none}
+ .nav>.lang{margin-inline-start:auto;z-index:3;flex:none}
+ .nav>.lang .lang-btn{padding:0;width:44px;height:44px;min-height:44px;justify-content:center}
+ .nav>.lang .lang-btn #langcode{display:none}
+ .nav>.lang .lang-btn svg{width:22px;height:22px}
+ .nav{gap:8px}
+ .nav .burger{flex:none;margin-inline-start:2px}
+ .brand{flex:1 1 auto;min-width:0}
+ .brand span{overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:420px){.brand{font-size:.9rem;gap:8px}}
 /* MOTION CSS */
 #prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--accent));z-index:100}
 .hero{background:radial-gradient(1200px 700px at 78% 40%,#1f3a80 0%,var(--ink) 62%)}
@@ -352,17 +400,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <div id="prog"></div>
 <header id="top">
   <div class="wrap nav">
-    <a href="#top" class="brand"><img class="lg lg-l" src="brand/logo-mark-light.png" alt="" width="30" height="36"><img class="lg lg-d" src="brand/logo-mark-dark.png" alt="" width="30" height="36"> <span>Prof. Dr. Celal Buğra Sezen</span></a>
-    <button class="burger" aria-label="Menüyü aç" aria-expanded="false">☰</button>
-    <nav aria-label="Ana menü">
+    <a href="#top" class="brand"><img class="lg lg-l" src="brand/logo-mark-light.png" alt="" width="30" height="36"><img class="lg lg-d" src="brand/logo-mark-dark.png" alt="" width="30" height="36"> <span data-i="s0">Prof. Dr. Celal Buğra Sezen</span></a>
+    <button data-ia="aria-label=a0" class="burger" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+    <nav data-ia="aria-label=a1" aria-label="Ana menü">
       <ul id="menu">
-        <li><a href="#hakkinda">Hakkında</a></li>
-        <li><a href="#hastaliklar">Hastalıklar</a></li>
-        <li><a href="#robotik">Robotik Cerrahi</a></li>
-        <li><a href="#yolculuk">Kariyer</a></li>
-        <li><a href="#yayinlar">Yayınlar</a></li>
-        <li><a href="#kitaplar">Kitaplar</a></li>
-        <li><a href="#iletisim" class="cta">Randevu / İletişim</a></li>
+        <li><a data-i="s1" href="#hakkinda">Hakkında</a></li>
+        <li><a data-i="s2" href="#hastaliklar">Hastalıklar</a></li>
+        <li><a data-i="s3" href="#robotik">Robotik Cerrahi</a></li>
+        <li><a data-i="s4" href="#yolculuk">Kariyer</a></li>
+        <li><a data-i="s5" href="#yayinlar">Yayınlar</a></li>
+        <li><a data-i="s6" href="#kitaplar">Kitaplar</a></li>
+        <li><a data-i="s7" href="#iletisim" class="cta">Randevu / İletişim</a></li>
+        <li class="lang-li"><div class="lang"><button type="button" class="lang-btn" id="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Dil / Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span id="langcode">TR</span></button><ul class="lang-menu" id="langmenu" role="listbox" aria-label="Dil / Language"></ul></div></li>
       </ul>
     </nav>
   </div>
@@ -371,46 +420,46 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow" style="color:var(--mint)">Göğüs Cerrahisi · İstanbul</span>
-      <h1>Hayat <em>nefestir.</em></h1>
-      <div class="title">Prof. Dr. Celal Buğra Sezen</div>
-      <p class="lead">Akciğer ve göğüs duvarı hastalıklarında robotik ve minimal invaziv cerrahi. Doğru tanı, kişiye özel planlama ve güvenli tedavi.</p>
+      <span data-i="s8" class="eyebrow" style="color:var(--mint)">Göğüs Cerrahisi · İstanbul</span>
+      <h1 data-i="s9">Hayat <em>nefestir.</em></h1>
+      <div data-i="s10" class="title">Prof. Dr. Celal Buğra Sezen</div>
+      <p data-i="s11" class="lead">Akciğer ve göğüs duvarı hastalıklarında robotik ve minimal invaziv cerrahi. Doğru tanı, kişiye özel planlama ve güvenli tedavi.</p>
     </div>
     <div class="lungs" aria-hidden="true">
       <canvas id="lung"></canvas>
     </div>
   </div>
-  <div class="scroll-hint">Kaydırın</div>
+  <div data-i="s12" class="scroll-hint">Kaydırın</div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="mq"><span>Robotik Cerrahi</span><span>Uniportal VATS</span><span>Akciğer Kanseri</span><span>Pektus</span><span>Sempatektomi</span><span>Mezotelyoma</span><span>Pnömotoraks</span><span>Minimal İnvaziv Cerrahi</span><span>Robotik Cerrahi</span><span>Uniportal VATS</span><span>Akciğer Kanseri</span><span>Pektus</span><span>Sempatektomi</span><span>Mezotelyoma</span><span>Pnömotoraks</span><span>Minimal İnvaziv Cerrahi</span></div></div>
+<div class="marquee" aria-hidden="true"><div class="mq" id="mq"><span>Robotik Cerrahi</span><span>Uniportal VATS</span><span>Akciğer Kanseri</span><span>Pektus</span><span>Sempatektomi</span><span>Mezotelyoma</span><span>Pnömotoraks</span><span>Minimal İnvaziv Cerrahi</span><span>Robotik Cerrahi</span><span>Uniportal VATS</span><span>Akciğer Kanseri</span><span>Pektus</span><span>Sempatektomi</span><span>Mezotelyoma</span><span>Pnömotoraks</span><span>Minimal İnvaziv Cerrahi</span></div></div>
 
 <div class="stats">
   <div class="wrap stats-grid">
-    <div class="stat"><b data-count="60" data-suffix="+">0</b><span>Ulusal ve uluslararası makale</span></div>
-    <div class="stat"><b data-count="14" data-suffix="+">0</b><span>Canlı cerrahi eğitimi</span></div>
-    <div class="stat"><b>2020</b><span>Türkiye'de ilk cerrah destekli robotik cerrahi</span></div>
-    <div class="stat"><b>2026</b><span>Profesörlük unvanı</span></div>
+    <div class="stat"><b data-count="60" data-suffix="+">0</b><span data-i="s13">Ulusal ve uluslararası makale</span></div>
+    <div class="stat"><b data-count="14" data-suffix="+">0</b><span data-i="s14">Canlı cerrahi eğitimi</span></div>
+    <div class="stat"><b>2020</b><span data-i="s15">Türkiye'de ilk cerrah destekli robotik cerrahi</span></div>
+    <div class="stat"><b>2026</b><span data-i="s16">Profesörlük unvanı</span></div>
   </div>
 </div>
 
 <section class="about" id="hakkinda">
   <div class="wrap about-grid">
     <div class="reveal">
-      <span class="eyebrow">Hakkında</span>
-      <h2>Akademi ve ameliyathane arasında bir yaşam.</h2>
-      <p>2008'de Ankara Üniversitesi Tıp Fakültesi'nden mezun olan Prof. Dr. Celal Buğra Sezen, göğüs cerrahisi eğitimini Gazi Üniversitesi'nde tamamladı. Fransa, Amerika Birleşik Devletleri ve Çin'de aldığı ileri eğitimlerle robotik ve uniportal VATS gibi modern tekniklerde uzmanlaştı.</p>
-      <p>Yedikule Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi'nde görev yapmakta; hem hastalarına hem de genç cerrahlara bilgisini aktarmaktadır.</p>
+      <span data-i="s17" class="eyebrow">Hakkında</span>
+      <h2 data-i="s18">Akademi ve ameliyathane arasında bir yaşam.</h2>
+      <p data-i="s19">2008'de Ankara Üniversitesi Tıp Fakültesi'nden mezun olan Prof. Dr. Celal Buğra Sezen, göğüs cerrahisi eğitimini Gazi Üniversitesi'nde tamamladı. Fransa, Amerika Birleşik Devletleri ve Çin'de aldığı ileri eğitimlerle robotik ve uniportal VATS gibi modern tekniklerde uzmanlaştı.</p>
+      <p data-i="s20">Yedikule Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi'nde görev yapmakta; hem hastalarına hem de genç cerrahlara bilgisini aktarmaktadır.</p>
     </div>
     <aside class="about-card reveal">
-      <img class="portrait" src="career/01.jpg" alt="Prof. Dr. Celal Buğra Sezen" width="500" height="570">
-      <h3>Yaklaşımım</h3>
-      <p>Her hasta için önce doğru tanı, sonra en az travma ile en etkili tedavi.</p>
+      <img data-ia="alt=a2" class="portrait" src="career/01.jpg" alt="Prof. Dr. Celal Buğra Sezen" width="500" height="570">
+      <h3 data-i="s21">Yaklaşımım</h3>
+      <p data-i="s22">Her hasta için önce doğru tanı, sonra en az travma ile en etkili tedavi.</p>
       <ul>
-        <li>Minimal invaziv ve robotik teknikler</li>
-        <li>Multidisipliner değerlendirme</li>
-        <li>Anlaşılır ve şeffaf bilgilendirme</li>
-        <li>Kişiye özel tedavi planı</li>
+        <li data-i="s23">Minimal invaziv ve robotik teknikler</li>
+        <li data-i="s24">Multidisipliner değerlendirme</li>
+        <li data-i="s25">Anlaşılır ve şeffaf bilgilendirme</li>
+        <li data-i="s26">Kişiye özel tedavi planı</li>
       </ul>
     </aside>
   </div>
@@ -419,17 +468,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <section class="services" id="hastaliklar">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Hastalıklar</span>
-      <h2>Hangi konuda bilgi arıyorsunuz?</h2>
-      <p>Aşağıdaki başlıklarda hastalığın ne olduğunu, nasıl tanı konduğunu ve güncel cerrahi tedavi seçeneklerini öğrenebilirsiniz.</p>
+      <span data-i="s27" class="eyebrow">Hastalıklar</span>
+      <h2 data-i="s28">Hangi konuda bilgi arıyorsunuz?</h2>
+      <p data-i="s29">Aşağıdaki başlıklarda hastalığın ne olduğunu, nasıl tanı konduğunu ve güncel cerrahi tedavi seçeneklerini öğrenebilirsiniz.</p>
     </div>
     <div class="cards">
-      <article class="card reveal"><div class="ic"><img src="icons/akciger-kanseri.png" width="480" height="480" alt="" loading="lazy" decoding="async"></div><h3>Akciğer Kanseri</h3><p>Tanı ve evrelemeden cerrahi tedavi seçeneklerine kadar süreç. Şüpheli akciğer nodülü değerlendirmesi, minimal invaziv yaklaşımlar ve kişiye özel tedavi planlaması.</p><a href="#hastaliklar">Detaylı bilgi →</a></article>
-      <article class="card reveal"><div class="ic"><img src="icons/pektus.png" width="480" height="480" alt="" loading="lazy" decoding="async"></div><h3>Pektus Hastalığı</h3><p>Pektus ekskavatum ve pektus karinatum gibi göğüs duvarı deformitelerinde modern tanı ve cerrahi tedavi seçenekleri.</p><a href="#hastaliklar">Detaylı bilgi →</a></article>
-      <article class="card reveal"><div class="ic"><img src="icons/sempatektomi.png" width="480" height="480" alt="" loading="lazy" decoding="async"></div><h3>Sempatektomi</h3><p>Aşırı terleme başta olmak üzere sempatik sinir sistemiyle ilişkili durumlarda, torakoskopik tekniklerle küçük kesilerden uygulanan minimal invaziv yöntem.</p><a href="#hastaliklar">Detaylı bilgi →</a></article>
-      <article class="card reveal"><div class="ic"><img src="icons/mezotelyoma.png" width="480" height="480" alt="" loading="lazy" decoding="async"></div><h3>Mezotelyoma</h3><p>Çoğunlukla plevradan gelişen nadir bir tümör. Erken tanı, doğru evreleme ve multidisipliner değerlendirme tedavi planının temelidir.</p><a href="#hastaliklar">Detaylı bilgi →</a></article>
-      <article class="card reveal"><div class="ic"><img src="icons/pnomotoraks.png" width="480" height="480" alt="" loading="lazy" decoding="async"></div><h3>Pnömotoraks</h3><p>Akciğer ile göğüs duvarı arasında hava birikmesi sonucu akciğerin sönmesi. Doğru tanı ve uygun tedaviyle çoğu hastada güvenli sonuç alınır.</p><a href="#hastaliklar">Detaylı bilgi →</a></article>
-      <article class="card reveal" style="background:var(--ink);color:#fff;border-color:var(--ink)"><div class="ic"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dr" pathLength="1" d="M8 10h32a2 2 0 0 1 2 2v19a2 2 0 0 1-2 2H23l-8 7v-7H8a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z"/><circle cx="16" cy="21.5" r="1.4"/><circle cx="24" cy="21.5" r="1.4"/><circle cx="32" cy="21.5" r="1.4"/></svg></div><h3>Başka bir sorunuz mu var?</h3><p style="color:rgba(255,255,255,.75)">Raporlarınızla birlikte yazın, durumunuzu birlikte değerlendirelim.</p><a href="#iletisim" style="color:var(--mint)">İletişime geçin →</a></article>
+      <article class="card reveal" data-k="akciger-kanseri"><div class="ic"><img src="icons/akciger-kanseri.png" width="480" height="480" alt="" loading="lazy" decoding="async"></div><h3 data-i="s30">Akciğer Kanseri</h3><p data-i="s31">Tanı ve evrelemeden cerrahi tedavi seçeneklerine kadar süreç. Şüpheli akciğer nodülü değerlendirmesi, minimal invaziv yaklaşımlar ve kişiye özel tedavi planlaması.</p><a data-i="s32" href="#hastaliklar">Detaylı bilgi →</a></article>
+      <article class="card reveal" data-k="pektus"><div class="ic"><img src="icons/pektus.png" width="480" height="480" alt="" loading="lazy" decoding="async"></div><h3 data-i="s33">Pektus Hastalığı</h3><p data-i="s34">Pektus ekskavatum ve pektus karinatum gibi göğüs duvarı deformitelerinde modern tanı ve cerrahi tedavi seçenekleri.</p><a data-i="s35" href="#hastaliklar">Detaylı bilgi →</a></article>
+      <article class="card reveal" data-k="sempatektomi"><div class="ic"><img src="icons/sempatektomi.png" width="480" height="480" alt="" loading="lazy" decoding="async"></div><h3 data-i="s36">Sempatektomi</h3><p data-i="s37">Aşırı terleme başta olmak üzere sempatik sinir sistemiyle ilişkili durumlarda, torakoskopik tekniklerle küçük kesilerden uygulanan minimal invaziv yöntem.</p><a data-i="s38" href="#hastaliklar">Detaylı bilgi →</a></article>
+      <article class="card reveal" data-k="mezotelyoma"><div class="ic"><img src="icons/mezotelyoma.png" width="480" height="480" alt="" loading="lazy" decoding="async"></div><h3 data-i="s39">Mezotelyoma</h3><p data-i="s40">Çoğunlukla plevradan gelişen nadir bir tümör. Erken tanı, doğru evreleme ve multidisipliner değerlendirme tedavi planının temelidir.</p><a data-i="s41" href="#hastaliklar">Detaylı bilgi →</a></article>
+      <article class="card reveal" data-k="pnomotoraks"><div class="ic"><img src="icons/pnomotoraks.png" width="480" height="480" alt="" loading="lazy" decoding="async"></div><h3 data-i="s42">Pnömotoraks</h3><p data-i="s43">Akciğer ile göğüs duvarı arasında hava birikmesi sonucu akciğerin sönmesi. Doğru tanı ve uygun tedaviyle çoğu hastada güvenli sonuç alınır.</p><a data-i="s44" href="#hastaliklar">Detaylı bilgi →</a></article>
+      <article class="card reveal" style="background:var(--ink);color:#fff;border-color:var(--ink)"><div class="ic"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="dr" pathLength="1" d="M8 10h32a2 2 0 0 1 2 2v19a2 2 0 0 1-2 2H23l-8 7v-7H8a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z"/><circle cx="16" cy="21.5" r="1.4"/><circle cx="24" cy="21.5" r="1.4"/><circle cx="32" cy="21.5" r="1.4"/></svg></div><h3 data-i="s45">Başka bir sorunuz mu var?</h3><p data-i="s46" style="color:rgba(255,255,255,.75)">Raporlarınızla birlikte yazın, durumunuzu birlikte değerlendirelim.</p><a data-i="s47" href="#iletisim" style="color:var(--mint)">İletişime geçin →</a></article>
     </div>
   </div>
 </section>
@@ -437,16 +486,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <section class="robotic" id="robotik">
   <div class="wrap grid">
     <div class="reveal">
-      <span class="eyebrow" style="color:var(--mint)">Robotik Cerrahi</span>
-      <h2>Türkiye'de cerrah destekli robotik cerrahinin öncülerinden.</h2>
-      <p>2020 yılında Türkiye'deki ilk cerrah destekli robotik cerrahi ameliyatını başlatan Prof. Dr. Sezen, 2021'de robotik kol teknolojisi konusunda mentorluk sertifikası almıştır.</p>
-      <p>Küçük kesilerle yapılan robotik ve videotorakoskopik (VATS) yöntemler; daha az ağrı, daha hızlı iyileşme ve daha kısa hastanede kalış için tercih edilir.</p>
-      <a class="btn btn-primary" href="#iletisim" style="margin-top:10px">Bilgi alın</a>
+      <span data-i="s48" class="eyebrow" style="color:var(--mint)">Robotik Cerrahi</span>
+      <h2 data-i="s49">Türkiye'de cerrah destekli robotik cerrahinin öncülerinden.</h2>
+      <p data-i="s50">2020 yılında Türkiye'deki ilk cerrah destekli robotik cerrahi ameliyatını başlatan Prof. Dr. Sezen, 2021'de robotik kol teknolojisi konusunda mentorluk sertifikası almıştır.</p>
+      <p data-i="s51">Küçük kesilerle yapılan robotik ve videotorakoskopik (VATS) yöntemler; daha az ağrı, daha hızlı iyileşme ve daha kısa hastanede kalış için tercih edilir.</p>
+      <a data-i="s52" class="btn btn-primary" href="#iletisim" style="margin-top:10px">Bilgi alın</a>
     </div>
     <div class="pts reveal">
-      <div class="pt"><b>01</b><div><h4>Robotik cerrahi</h4><span>3 boyutlu görüntü ve hassas hareket kabiliyeti</span></div></div>
-      <div class="pt"><b>02</b><div><h4>Uniportal VATS</h4><span>Tek küçük kesiden akciğer cerrahisi; Shanghai Pulmonary Hospital eğitimi</span></div></div>
-      <div class="pt"><b>03</b><div><h4>Endoskopik cerrahi</h4><span>Covidien bursuyla Fransa'da endoskopik cerrahi eğitimi</span></div></div>
+      <div class="pt"><b>01</b><div><h4 data-i="s53">Robotik cerrahi</h4><span data-i="s54">3 boyutlu görüntü ve hassas hareket kabiliyeti</span></div></div>
+      <div class="pt"><b>02</b><div><h4 data-i="s55">Uniportal VATS</h4><span data-i="s56">Tek küçük kesiden akciğer cerrahisi; Shanghai Pulmonary Hospital eğitimi</span></div></div>
+      <div class="pt"><b>03</b><div><h4 data-i="s57">Endoskopik cerrahi</h4><span data-i="s58">Covidien bursuyla Fransa'da endoskopik cerrahi eğitimi</span></div></div>
     </div>
   </div>
 </section>
@@ -454,28 +503,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <section id="yolculuk">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Kariyer</span>
-      <h2>Eğitim ve kariyer yolculuğu</h2>
+      <span data-i="s59" class="eyebrow">Kariyer</span>
+      <h2 data-i="s60">Eğitim ve kariyer yolculuğu</h2>
     </div>
     <div class="tl reveal" id="tl">
-      <div class="tl-item"><time>2008</time><p>Ankara Üniversitesi Tıp Fakültesi'nden mezun oldu.</p></div>
-      <div class="tl-item"><time>2009</time><p>Gazi Üniversitesi Tıp Fakültesi Göğüs Cerrahisi Anabilim Dalı'nda asistan olarak başladı.</p></div>
-      <div class="tl-item"><time>2012</time><p>Burslu olarak Fransa'da Covidien endoskopik cerrahi eğitimi aldı.</p></div>
-      <div class="tl-item"><time>2014</time><p>Harvard'a bağlı Massachusetts General Hospital'da Prof. Dr. Douglas J. Mathisen yanında çalıştı.</p><img src="career/16.jpg" alt="Massachusetts General Hospital önünde" loading="lazy"></div>
-      <div class="tl-item"><time>2015</time><p>Ağrı Devlet Hastanesi'nde zorunlu hizmetini tamamladı; Eylül'de Yedikule Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi'nde çalışmaya başladı.</p></div>
-      <div class="tl-item"><time>2019</time><p>Türkiye Göğüs Cerrahisi Board'unu aldı; Shanghai Pulmonary Hospital'da Dr. Diego Rivas'tan uniportal VATS eğitimi gördü.</p></div>
-      <div class="tl-item hl"><time>2020</time><p>Doçentlik unvanını aldı. Türkiye'deki ilk cerrah destekli robotik cerrahi ameliyatını başlattı. Torasik Cerrahi Akademi eğitim platformunu kurdu.</p><img src="career/06.jpg" alt="Torasik Cerrahi Akademi canlı cerrahi eğitimi afişi" loading="lazy"></div>
+      <div class="tl-item"><time>2008</time><p data-i="s61">Ankara Üniversitesi Tıp Fakültesi'nden mezun oldu.</p></div>
+      <div class="tl-item"><time>2009</time><p data-i="s62">Gazi Üniversitesi Tıp Fakültesi Göğüs Cerrahisi Anabilim Dalı'nda asistan olarak başladı.</p></div>
+      <div class="tl-item"><time>2012</time><p data-i="s63">Burslu olarak Fransa'da Covidien endoskopik cerrahi eğitimi aldı.</p></div>
+      <div class="tl-item"><time>2014</time><p data-i="s64">Harvard'a bağlı Massachusetts General Hospital'da Prof. Dr. Douglas J. Mathisen yanında çalıştı.</p><img data-ia="alt=a3" src="career/16.jpg" alt="Massachusetts General Hospital önünde" loading="lazy"></div>
+      <div class="tl-item"><time>2015</time><p data-i="s65">Ağrı Devlet Hastanesi'nde zorunlu hizmetini tamamladı; Eylül'de Yedikule Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi'nde çalışmaya başladı.</p></div>
+      <div class="tl-item"><time>2019</time><p data-i="s66">Türkiye Göğüs Cerrahisi Board'unu aldı; Shanghai Pulmonary Hospital'da Dr. Diego Rivas'tan uniportal VATS eğitimi gördü.</p></div>
+      <div class="tl-item hl"><time>2020</time><p data-i="s67">Doçentlik unvanını aldı. Türkiye'deki ilk cerrah destekli robotik cerrahi ameliyatını başlattı. Torasik Cerrahi Akademi eğitim platformunu kurdu.</p><img data-ia="alt=a4" src="career/06.jpg" alt="Torasik Cerrahi Akademi canlı cerrahi eğitimi afişi" loading="lazy"></div>
       <div class="tl-more">
-        <div class="tl-item"><time>2021</time><p>Robotik kol teknolojisi konusunda mentorluk sertifikası verildi.</p></div>
-        <div class="tl-item"><time>2022</time><p>ASYOD Derneği Yönetim Kurulu üyesi oldu.</p></div>
-        <div class="tl-item"><time>2023</time><p>Çin'deki Master Class sempozyumunda konuşmacı olarak davet edildi ve cerrah destekli robotik cerrahiyi anlattı. Beijing Üniversitesi'nde Göğüs Cerrahisi Master Class eğitimine katıldı. 2. Shanghai Pulmonoloji Sempozyumu'na konuşmacı olarak davet edildi.</p><img src="career/02.jpg" alt="Çin'de Master Class eğitimi" loading="lazy"></div>
+        <div class="tl-item"><time>2021</time><p data-i="s68">Robotik kol teknolojisi konusunda mentorluk sertifikası verildi.</p></div>
+        <div class="tl-item"><time>2022</time><p data-i="s69">ASYOD Derneği Yönetim Kurulu üyesi oldu.</p></div>
+        <div class="tl-item"><time>2023</time><p data-i="s70">Çin'deki Master Class sempozyumunda konuşmacı olarak davet edildi ve cerrah destekli robotik cerrahiyi anlattı. Beijing Üniversitesi'nde Göğüs Cerrahisi Master Class eğitimine katıldı. 2. Shanghai Pulmonoloji Sempozyumu'na konuşmacı olarak davet edildi.</p><img data-ia="alt=a5" src="career/02.jpg" alt="Çin'de Master Class eğitimi" loading="lazy"></div>
       </div>
-      <div class="tl-item hl"><time>2026</time><p>Sağlık Bilimleri Üniversitesi'nde Profesör unvanını aldı.</p></div>
+      <div class="tl-item hl"><time>2026</time><p data-i="s71">Sağlık Bilimleri Üniversitesi'nde Profesör unvanını aldı.</p></div>
     </div>
-    <button class="btn btn-dark tl-btn" id="tlbtn">Tümünü göster</button>
+    <button data-i="s72" class="btn btn-dark tl-btn" id="tlbtn">Tümünü göster</button>
     <div class="gal-wrap reveal">
-      <div class="gal-head"><h3>Kariyerden kareler</h3><div><button class="gbtn" id="gprev" aria-label="Önceki fotoğraflar">←</button><button class="gbtn" id="gnext" aria-label="Sonraki fotoğraflar">→</button></div></div>
-      <div class="gal" id="gal" tabindex="0" aria-label="Fotoğraf galerisi"><img src="career/02.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/03.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/04.jpg" alt="Karamanlı Süperman Cerrah haberi" loading="lazy"><img src="career/05.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/06.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/07.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/08.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/09.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/10.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/11.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/12.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/13.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/14.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/15.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/16.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/17.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/18.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/19.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/20.jpg" alt="Kariyerden bir kare" loading="lazy"></div>
+      <div class="gal-head"><h3 data-i="s73">Kariyerden kareler</h3><div><button data-ia="aria-label=a6" class="gbtn" id="gprev" aria-label="Önceki fotoğraflar">←</button><button data-ia="aria-label=a7" class="gbtn" id="gnext" aria-label="Sonraki fotoğraflar">→</button></div></div>
+      <div data-ia="aria-label=a8" class="gal" id="gal" tabindex="0" aria-label="Fotoğraf galerisi"><img data-ia="alt=a9" src="career/02.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a10" src="career/03.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a11" src="career/04.jpg" alt="Karamanlı Süperman Cerrah haberi" loading="lazy"><img data-ia="alt=a12" src="career/05.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a13" src="career/06.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a14" src="career/07.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a15" src="career/08.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a16" src="career/09.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a17" src="career/10.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a18" src="career/11.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a19" src="career/12.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a20" src="career/13.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a21" src="career/14.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a22" src="career/15.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a23" src="career/16.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a24" src="career/17.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a25" src="career/18.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a26" src="career/19.jpg" alt="Kariyerden bir kare" loading="lazy"><img data-ia="alt=a27" src="career/20.jpg" alt="Kariyerden bir kare" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -483,13 +532,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 <section class="edu" id="egitim">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Eğitim &amp; Yayın</span>
-      <h2>Bilgiyi paylaşmak, tedavinin parçası.</h2>
+      <span data-i="s74" class="eyebrow">Eğitim &amp; Yayın</span>
+      <h2 data-i="s75">Bilgiyi paylaşmak, tedavinin parçası.</h2>
     </div>
     <div class="edu-grid">
-      <div class="edu-card reveal"><b>14+</b><h3>Canlı cerrahi eğitimi</h3><p>2020'de kurulan Torasik Cerrahi Akademi platformu aracılığıyla cerrahlara yönelik canlı ameliyat eğitimleri.</p></div>
-      <div class="edu-card reveal"><b>60+</b><h3>Bilimsel makale</h3><p>Ulusal ve uluslararası dergilerde yayımlanmış çalışmalar.</p></div>
-      <div class="edu-card reveal"><b>▶</b><h3>YouTube kanalı</h3><p>Hastalıklar ve ameliyatlar hakkında bilgilendirici videolar. <a href="https://youtube.com/c/bugrasezen" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">Kanala git →</a></p></div>
+      <div class="edu-card reveal"><b>14+</b><h3 data-i="s76">Canlı cerrahi eğitimi</h3><p data-i="s77">2020'de kurulan Torasik Cerrahi Akademi platformu aracılığıyla cerrahlara yönelik canlı ameliyat eğitimleri.</p></div>
+      <div class="edu-card reveal"><b>60+</b><h3 data-i="s78">Bilimsel makale</h3><p data-i="s79">Ulusal ve uluslararası dergilerde yayımlanmış çalışmalar.</p></div>
+      <div class="edu-card reveal"><b>▶</b><h3 data-i="s80">YouTube kanalı</h3><p data-i="s81">Hastalıklar ve ameliyatlar hakkında bilgilendirici videolar. <a href="https://youtube.com/c/bugrasezen" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">Kanala git →</a></p></div>
     </div>
     
   </div>
@@ -498,54 +547,54 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 <section id="yayinlar">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Akademik Yayınlar</span><h2>Bilimsel yayınlar</h2><p>Göğüs cerrahisi, akciğer kanseri, minimal invaziv cerrahi, trakea cerrahisi ve göğüs duvarı alanında yayınlar. Başlık, yazar veya dergiye göre arayın.</p></div>
-    <div class="pub-tools reveal"><input id="pq" type="search" placeholder="Yayın ara…" aria-label="Yayın ara"><select id="py" aria-label="Yıl"><option value="">Tüm yıllar</option></select><span id="pc" class="pub-count"></span></div>
+    <div class="sec-head reveal"><span data-i="s82" class="eyebrow">Akademik Yayınlar</span><h2 data-i="s83">Bilimsel yayınlar</h2><p data-i="s84">Göğüs cerrahisi, akciğer kanseri, minimal invaziv cerrahi, trakea cerrahisi ve göğüs duvarı alanında yayınlar. Başlık, yazar veya dergiye göre arayın.</p></div>
+    <div class="pub-tools reveal"><input data-ia="placeholder=a28|aria-label=a29" id="pq" type="search" placeholder="Yayın ara…" aria-label="Yayın ara"><select data-ia="aria-label=a30" id="py" aria-label="Yıl"><option data-i="s85" value="">Tüm yıllar</option></select><span id="pc" class="pub-count"></span></div>
     <div id="pl" class="pub-list"></div>
-    <button class="btn btn-dark" id="pm" style="margin:26px auto 0;display:none">Daha fazla göster</button>
-    <p class="reveal" style="margin-top:22px;color:var(--muted)">Tam liste: <a href="https://scholar.google.com/citations?user=AoRQAawAAAAJ&hl=tr" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">Google Scholar profili</a></p>
+    <button data-i="s86" class="btn btn-dark" id="pm" style="margin:26px auto 0;display:none">Daha fazla göster</button>
+    <p data-i="s87" class="reveal" style="margin-top:22px;color:var(--muted)">Tam liste: <a href="https://scholar.google.com/citations?user=AoRQAawAAAAJ&hl=tr" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">Google Scholar profili</a></p>
   </div>
 </section>
 
 <section class="books" id="kitaplar">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Kitaplar</span><h2>Editörlüğünü yaptığı kitaplar</h2></div>
-    <div class="book-grid"><a class="book reveal" href="http://ghs.asyod.org/Konular/22" target="_blank" rel="noopener"><img src="books/mediasten.png" alt="Mediasten Hastalıkları kitap kapağı" loading="lazy"><h3>Mediasten Hastalıkları</h3><p>Güncel Göğüs Hastalıkları Serisi, 2020</p><span>İncele →</span></a><a class="book reveal" href="https://akademisyen.com/-9786258299823" target="_blank" rel="noopener"><img src="books/gogus-cerrahisi.jpg" alt="Göğüs Cerrahisi kitap kapağı" loading="lazy"><h3>Göğüs Cerrahisi</h3><p>Editörler: Prof. Dr. Muzaffer Metin, Prof. Dr. Levent Cansever, Doç. Dr. Celal Buğra Sezen</p><span>İncele →</span></a><a class="book reveal" href="https://books.akademisyen.net/index.php/akya/catalog/download/302/303/7668?inline=1" target="_blank" rel="noopener"><img src="books/plevra.jpg" alt="Olgularla Plevra Hastalıkları ve Cerrahi Tedavisi kitap kapağı" loading="lazy"><h3>Olgularla Plevra Hastalıkları ve Cerrahi Tedavisi</h3><p>Editörler: Prof. Dr. Muzaffer Metin, Doç. Dr. Celal Buğra Sezen</p><span>İncele →</span></a><a class="book reveal" href="https://books.akademisyen.net/index.php/akya/catalog/book/61" target="_blank" rel="noopener"><img src="books/toraks-acilleri.jpg" alt="Toraks Acillerine Yaklaşım kitap kapağı" loading="lazy"><h3>Toraks Acillerine Yaklaşım</h3><p>Editörler: Doç. Dr. Celal Buğra Sezen, Op. Dr. Anıl Gökçe</p><span>İncele →</span></a><a class="book reveal" href="https://scholar.google.com/citations?user=AoRQAawAAAAJ&hl=tr" target="_blank" rel="noopener"><img src="books/minimal-invazif-torasik.jpg" alt="Minimal İnvazif Torasik Yaklaşımlar kitap kapağı" loading="lazy"><h3>Minimal İnvazif Torasik Yaklaşımlar</h3><p>Editörler: Prof. Dr. Muzaffer Metin, Doç. Dr. Celal Buğra Sezen</p><span>İncele →</span></a><a class="book reveal" href="http://ghskitap.asyod.org/Konular/33" target="_blank" rel="noopener"><img src="books/pektus.png" alt="Olgularla Pektus Deformitelerine Yaklaşım kitap kapağı" loading="lazy"><h3>Olgularla Pektus Deformitelerine Yaklaşım</h3><p>Güncel Göğüs Hastalıkları Serisi, ASYOD</p><span>İncele →</span></a><a class="book reveal" href="http://ghs.asyod.org/Konular/18" target="_blank" rel="noopener"><img src="books/minimal-invaziv-gogus.jpg" alt="Minimal İnvaziv Göğüs Cerrahisi kitap kapağı" loading="lazy"><h3>Minimal İnvaziv Göğüs Cerrahisi</h3><p>Güncel Göğüs Hastalıkları Serisi, 2019</p><span>İncele →</span></a><a class="book reveal" href="http://ghskitap.asyod.org/Dosyalar/GHS/Icerikler/2024-1.pdf" target="_blank" rel="noopener"><img src="books/vats-segmentektomi.jpg" alt="VATS Segmentektomi kitap kapağı" loading="lazy"><h3>VATS Segmentektomi</h3><p>Güncel Göğüs Hastalıkları Serisi, ASYOD</p><span>İncele →</span></a></div>
+    <div class="sec-head reveal"><span data-i="s88" class="eyebrow">Kitaplar</span><h2 data-i="s89">Editörlüğünü yaptığı kitaplar</h2></div>
+    <div class="book-grid"><a class="book reveal" href="http://ghs.asyod.org/Konular/22" target="_blank" rel="noopener"><img data-ia="alt=a31" src="books/mediasten.png" alt="Mediasten Hastalıkları kitap kapağı" loading="lazy"><h3 data-i="s90">Mediasten Hastalıkları</h3><p data-i="s91">Güncel Göğüs Hastalıkları Serisi, 2020</p><span data-i="s92">İncele →</span></a><a class="book reveal" href="https://akademisyen.com/-9786258299823" target="_blank" rel="noopener"><img data-ia="alt=a32" src="books/gogus-cerrahisi.jpg" alt="Göğüs Cerrahisi kitap kapağı" loading="lazy"><h3 data-i="s93">Göğüs Cerrahisi</h3><p data-i="s94">Editörler: Prof. Dr. Muzaffer Metin, Prof. Dr. Levent Cansever, Doç. Dr. Celal Buğra Sezen</p><span data-i="s95">İncele →</span></a><a class="book reveal" href="https://books.akademisyen.net/index.php/akya/catalog/download/302/303/7668?inline=1" target="_blank" rel="noopener"><img data-ia="alt=a33" src="books/plevra.jpg" alt="Olgularla Plevra Hastalıkları ve Cerrahi Tedavisi kitap kapağı" loading="lazy"><h3 data-i="s96">Olgularla Plevra Hastalıkları ve Cerrahi Tedavisi</h3><p data-i="s97">Editörler: Prof. Dr. Muzaffer Metin, Doç. Dr. Celal Buğra Sezen</p><span data-i="s98">İncele →</span></a><a class="book reveal" href="https://books.akademisyen.net/index.php/akya/catalog/book/61" target="_blank" rel="noopener"><img data-ia="alt=a34" src="books/toraks-acilleri.jpg" alt="Toraks Acillerine Yaklaşım kitap kapağı" loading="lazy"><h3 data-i="s99">Toraks Acillerine Yaklaşım</h3><p data-i="s100">Editörler: Doç. Dr. Celal Buğra Sezen, Op. Dr. Anıl Gökçe</p><span data-i="s101">İncele →</span></a><a class="book reveal" href="https://scholar.google.com/citations?user=AoRQAawAAAAJ&hl=tr" target="_blank" rel="noopener"><img data-ia="alt=a35" src="books/minimal-invazif-torasik.jpg" alt="Minimal İnvazif Torasik Yaklaşımlar kitap kapağı" loading="lazy"><h3 data-i="s102">Minimal İnvazif Torasik Yaklaşımlar</h3><p data-i="s103">Editörler: Prof. Dr. Muzaffer Metin, Doç. Dr. Celal Buğra Sezen</p><span data-i="s104">İncele →</span></a><a class="book reveal" href="http://ghskitap.asyod.org/Konular/33" target="_blank" rel="noopener"><img data-ia="alt=a36" src="books/pektus.png" alt="Olgularla Pektus Deformitelerine Yaklaşım kitap kapağı" loading="lazy"><h3 data-i="s105">Olgularla Pektus Deformitelerine Yaklaşım</h3><p data-i="s106">Güncel Göğüs Hastalıkları Serisi, ASYOD</p><span data-i="s107">İncele →</span></a><a class="book reveal" href="http://ghs.asyod.org/Konular/18" target="_blank" rel="noopener"><img data-ia="alt=a37" src="books/minimal-invaziv-gogus.jpg" alt="Minimal İnvaziv Göğüs Cerrahisi kitap kapağı" loading="lazy"><h3 data-i="s108">Minimal İnvaziv Göğüs Cerrahisi</h3><p data-i="s109">Güncel Göğüs Hastalıkları Serisi, 2019</p><span data-i="s110">İncele →</span></a><a class="book reveal" href="http://ghskitap.asyod.org/Dosyalar/GHS/Icerikler/2024-1.pdf" target="_blank" rel="noopener"><img data-ia="alt=a38" src="books/vats-segmentektomi.jpg" alt="VATS Segmentektomi kitap kapağı" loading="lazy"><h3 data-i="s111">VATS Segmentektomi</h3><p data-i="s112">Güncel Göğüs Hastalıkları Serisi, ASYOD</p><span data-i="s113">İncele →</span></a></div>
   </div>
 </section>
 
 <section class="contact" id="iletisim">
   <div class="wrap contact-grid">
     <div class="reveal">
-      <span class="eyebrow" style="color:var(--mint)">İletişim</span>
-      <h2>Randevu ve bilgi için yazın.</h2>
-      <p>Mesajınızı ve varsa tetkik sonuçlarınızı iletin, en kısa sürede dönüş yapılsın.</p>
+      <span data-i="s114" class="eyebrow" style="color:var(--mint)">İletişim</span>
+      <h2 data-i="s115">Randevu ve bilgi için yazın.</h2>
+      <p data-i="s116">Mesajınızı ve varsa tetkik sonuçlarınızı iletin, en kısa sürede dönüş yapılsın.</p>
       <div class="info">
-        <div><span class="i">📍</span><span><small>Adres</small>Yedikule Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi<br>Zeytinburnu / İstanbul<br><a href="https://www.google.com/maps/search/?api=1&query=Yedikule+G%C3%B6%C4%9F%C3%BCs+Hastal%C4%B1klar%C4%B1+Hastanesi" target="_blank" rel="noopener" style="color:var(--mint)">Haritada aç →</a></span></div>
-        <div><span class="i">📞</span><span><small>Telefon / WhatsApp</small><a href="tel:+905531605531">+90 553 160 55 31</a></span></div>
+        <div><span class="i">📍</span><span data-i="s117"><small>Adres</small>Yedikule Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi<br>Zeytinburnu / İstanbul<br><a href="https://www.google.com/maps/search/?api=1&query=Yedikule+G%C3%B6%C4%9F%C3%BCs+Hastal%C4%B1klar%C4%B1+Hastanesi" target="_blank" rel="noopener" style="color:var(--mint)">Haritada aç →</a></span></div>
+        <div><span class="i">📞</span><span><small data-i="s118">Telefon / WhatsApp</small><a href="tel:+905531605531">+90 553 160 55 31</a></span></div>
       </div>
     </div>
     <form class="reveal" id="form">
-      <div><label for="n">Ad Soyad</label><input id="n" required autocomplete="name"></div>
-      <div><label for="p">Telefon</label><input id="p" type="tel" required autocomplete="tel"></div>
-      <div><label for="m">Mesajınız</label><textarea id="m" required></textarea></div>
-      <button class="btn btn-primary" type="submit">WhatsApp ile gönder</button>
-      <small>Mesajınız WhatsApp üzerinden iletilir. Acil durumlarda 112'yi arayın. Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; muayene ve tanı yerine geçmez.</small>
+      <div><label data-i="s119" for="n">Ad Soyad</label><input id="n" required autocomplete="name"></div>
+      <div><label data-i="s120" for="p">Telefon</label><input id="p" type="tel" required autocomplete="tel"></div>
+      <div><label data-i="s121" for="m">Mesajınız</label><textarea id="m" required></textarea></div>
+      <button data-i="s122" class="btn btn-primary" type="submit">WhatsApp ile gönder</button>
+      <small data-i="s123">Mesajınız WhatsApp üzerinden iletilir. Acil durumlarda 112'yi arayın. Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; muayene ve tanı yerine geçmez.</small>
     </form>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span><img class="foot-logo" src="brand/logo-full-light.png" alt="Celal Buğra Sezen" width="76" height="100">© 2026 Prof. Dr. Celal Buğra Sezen · Anatomik veri: <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener" style="color:#cfe0ff">BodyParts3D</a>, © DBCLS, CC BY-SA 2.1 JP (akciğer segmentleri ve trakea)</span>
+    <span><img data-ia="alt=a39" class="foot-logo" src="brand/logo-full-light.png" alt="Celal Buğra Sezen" width="76" height="100"><span data-i="s128">© 2026 Prof. Dr. Celal Buğra Sezen · Anatomik veri: <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener" style="color:#cfe0ff">BodyParts3D</a>, © DBCLS, CC BY-SA 2.1 JP (akciğer segmentleri ve trakea)</span></span>
     <div class="social">
-      <a href="https://youtube.com/c/bugrasezen" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.linkedin.com/in/bugrasezen/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.instagram.com/profdrbugrasezen/" target="_blank" rel="noopener">Instagram</a>
+      <a data-i="s125" href="https://youtube.com/c/bugrasezen" target="_blank" rel="noopener">YouTube</a>
+      <a data-i="s126" href="https://www.linkedin.com/in/bugrasezen/" target="_blank" rel="noopener">LinkedIn</a>
+      <a data-i="s127" href="https://www.instagram.com/profdrbugrasezen/" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/905531605531" target="_blank" rel="noopener" aria-label="WhatsApp ile iletişim"><svg viewBox="0 0 48 48" width="28" height="28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h32a2 2 0 0 1 2 2v19a2 2 0 0 1-2 2H23l-8 7v-7H8a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z"/></svg></a>
+<a data-ia="aria-label=a40" class="fab" href="https://wa.me/905531605531" target="_blank" rel="noopener" aria-label="WhatsApp ile iletişim"><svg viewBox="0 0 48 48" width="28" height="28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h32a2 2 0 0 1 2 2v19a2 2 0 0 1-2 2H23l-8 7v-7H8a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z"/></svg></a>
 
 <dialog class="dz" id="lb" aria-label="Fotoğraf"><button class="dz-x" id="lbx" aria-label="Kapat" style="color:#fff;background:rgba(0,0,0,.4)">×</button><img id="lbi" alt="" style="display:block;max-width:92vw;max-height:88vh;margin:auto"></dialog>
 <dialog class="dz" id="dz" aria-labelledby="dzt">
@@ -556,6 +605,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+const I18N={cur:'tr',tr:{s:{},a:{}},L:{}};window.I18N=I18N;
+const LANGS=[['tr','Türkçe','TR'],['en','English','EN'],['de','Deutsch','DE'],['ru','Русский','RU'],['ar','العربية','AR']];
+const ACCS=[];
+const UI={faq:'Sık sorulan sorular',disc:'Bu bilgiler genel bilgilendirme amaçlıdır; muayene ve tanı yerine geçmez. Kişisel durumunuz için bir hekime başvurun.',ask:'Soru sormak için yazın',close:'Kapat',photo:'Fotoğraf',
+ tl_all:'Tümünü göster',tl_less:'Daha az göster',acc_yolculuk:'Kariyeri göster',acc_egitim:'Eğitimi göster',acc_yayinlar:'Yayınları göster',acc_kitaplar:'Kitapları göster',
+ pubs:'yayın',view:'YAYINI GÖRÜNTÜLE →',none:'Sonuç bulunamadı.',pfail:'Yayın listesi yüklenemedi.',wa:'Merhaba, ben {n}. Telefon: {p}',
+ mq:['Robotik Cerrahi','Uniportal VATS','Akciğer Kanseri','Pektus','Sempatektomi','Mezotelyoma','Pnömotoraks','Minimal İnvaziv Cerrahi'],
+ title:'Prof. Dr. Celal Buğra Sezen | Göğüs Cerrahisi Uzmanı – İstanbul',
+ desc:"Prof. Dr. Celal Buğra Sezen – Göğüs cerrahisi, robotik ve minimal invaziv akciğer cerrahisi. Akciğer kanseri, pektus, sempatektomi, mezotelyoma ve pnömotoraks tedavisi. Yedikule, İstanbul.",
+ ogtitle:'Prof. Dr. Celal Buğra Sezen | Göğüs Cerrahisi',ogdesc:'Robotik ve minimal invaziv göğüs cerrahisi. Hayat nefestir.'};
+function Lg(){return I18N.L[I18N.cur]||null}
+function TX(k){const l=Lg();return (l&&l.u&&l.u[k]!==undefined)?l.u[k]:UI[k]}
 const D={
 'akciger-kanseri':{t:'Akciğer Kanseri',l:'Erken tanı, doğru evreleme ve kişiye özel tedavi planı; sürecin her adımını anlaşılır biçimde öğrenin.',
  s:[
@@ -625,25 +686,26 @@ const D={
 const dz=document.getElementById('dz');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function block(a){return a.map(x=>Array.isArray(x)?'<ul>'+x.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>':'<p>'+esc(x)+'</p>').join('')}
-function openD(k,push=true){const d=D[k];if(!d)return;
+let curK=null;
+function openD(k,push=true){const o=D[k];if(!o)return;curK=k;const l=Lg(),d=(l&&l.D&&l.D[k])||o;
  document.getElementById('dzt').textContent=d.t;document.getElementById('dzl').textContent=d.l;
- let h='';for(const s of d.s){const warn=s[0].startsWith('Acil');
+ let h='';for(const [i,s] of d.s.entries()){const warn=o.s[i][0].startsWith('Acil');
   if(warn){h+='<div class="dz-note"><b>'+esc(s[0])+':</b> '+esc(s[1])+'</div>';continue}
   h+='<div class="dz-sec"><h3>'+esc(s[0])+'</h3>'+block(s.slice(1))+'</div>'}
- h+='<div class="dz-sec dz-faq"><h3>Sık sorulan sorular</h3>'+d.f.map(q=>'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join('')+'</div>';
+ h+='<div class="dz-sec dz-faq"><h3>'+TX('faq')+'</h3>'+d.f.map(q=>'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join('')+'</div>';
  document.getElementById('dzb').innerHTML=h;document.getElementById('dzb').scrollTop=0;
  if(!dz.open)dz.showModal();
  if(push&&location.hash!=='#'+k)history.replaceState(null,'','#'+k);}
-function closeD(){if(dz.open)dz.close();if(D[location.hash.slice(1)])history.replaceState(null,'','#hastaliklar')}
+function closeD(){curK=null;if(dz.open)dz.close();if(D[location.hash.slice(1)])history.replaceState(null,'','#hastaliklar')}
 document.getElementById('dzx').onclick=closeD;
 dz.addEventListener('click',e=>{if(e.target===dz)closeD()});
-dz.addEventListener('cancel',()=>{if(D[location.hash.slice(1)])history.replaceState(null,'','#hastaliklar')});
+dz.addEventListener('cancel',()=>{curK=null;if(D[location.hash.slice(1)])history.replaceState(null,'','#hastaliklar')});
 document.getElementById('dzc').onclick=()=>{dz.close()};
-const map={'Akciğer Kanseri':'akciger-kanseri','Pektus Hastalığı':'pektus','Sempatektomi':'sempatektomi','Mezotelyoma':'mezotelyoma','Pnömotoraks':'pnomotoraks'};
-document.querySelectorAll('.card').forEach(c=>{const k=map[c.querySelector('h3').textContent];if(!k)return;
+document.querySelectorAll('.card[data-k]').forEach(c=>{const k=c.dataset.k;
  const a=c.querySelector('a');a.href='#'+k;a.addEventListener('click',e=>{e.preventDefault();openD(k)});
  c.style.cursor='pointer';c.addEventListener('click',e=>{if(e.target!==a){openD(k)}})});
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(D[k])openD(k,false)});
+function refreshDlg(){document.getElementById('dzx').setAttribute('aria-label',TX('close'));document.getElementById('lbx').setAttribute('aria-label',TX('close'));document.getElementById('lb').setAttribute('aria-label',TX('photo'));dz.querySelector('.dz-foot small').textContent=TX('disc');document.getElementById('dzc').textContent=TX('ask');if(dz.open&&curK)openD(curK,false)}
 if(D[location.hash.slice(1)])openD(location.hash.slice(1),false);
 
 /* HERO LUNG 3D (BodyParts3D airway + derived lung shells) */
@@ -733,7 +795,8 @@ const onS=()=>h.classList.toggle('scrolled',scrollY>40);onS();addEventListener('
 const b=document.querySelector('.burger'),m=document.getElementById('menu');
 b.onclick=()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)};
 m.addEventListener('click',e=>{if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded',false)}});
-document.getElementById('tlbtn').onclick=function(){const t=document.getElementById('tl');t.classList.toggle('open');this.textContent=t.classList.contains('open')?'Daha az göster':'Tümünü göster'};
+document.getElementById('tlbtn').onclick=function(){const t=document.getElementById('tl');t.classList.toggle('open');this.textContent=TX(t.classList.contains('open')?'tl_less':'tl_all')};
+ACCS.push(()=>{const t=document.getElementById('tl');document.getElementById('tlbtn').textContent=TX(t.classList.contains('open')?'tl_less':'tl_all')});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count,s=el.dataset.suffix||'';let t0=null;
@@ -741,7 +804,7 @@ const step=t=>{t0??=t;const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(
 document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
 document.getElementById('form').onsubmit=e=>{e.preventDefault();
 const g=id=>document.getElementById(id).value.trim();
-const t=`Merhaba, ben ${g('n')}. Telefon: ${g('p')}\n\n${g('m')}`;
+const t=TX('wa').replace('{n}',g('n')).replace('{p}',g('p'))+'\n\n'+g('m');
 window.open('https://wa.me/905531605531?text='+encodeURIComponent(t),'_blank','noopener');};
 
 /* PUBLICATIONS */
@@ -749,19 +812,20 @@ window.open('https://wa.me/905531605531?text='+encodeURIComponent(t),'_blank','n
 const el=id=>document.getElementById(id);let pubs=[],shown=30;
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
 fetch('pubs.json').then(r=>r.json()).then(d=>{pubs=d;
- [...new Set(d.map(p=>p.year))].sort((a,b)=>b-a).forEach(y=>{const o=document.createElement('option');o.value=y;o.textContent=y;el('py').appendChild(o)});render()}).catch(()=>{el('pl').innerHTML='<p>Yayın listesi yüklenemedi.</p>'});
+ [...new Set(d.map(p=>p.year))].sort((a,b)=>b-a).forEach(y=>{const o=document.createElement('option');o.value=y;o.textContent=y;el('py').appendChild(o)});render()}).catch(()=>{el('pl').innerHTML='<p>'+TX('pfail')+'</p>'});
 function render(){
  const q=el('pq').value.trim().toLocaleLowerCase('tr-TR'),y=el('py').value;
  const f=pubs.filter(p=>(!y||String(p.year)===y)&&(!q||[p.title,p.authors,p.journal,p.year].join(' ').toLocaleLowerCase('tr-TR').includes(q)));
- el('pc').textContent=f.length+' yayın';
+ el('pc').textContent=f.length+' '+TX('pubs');
  let html='',last=null;
  f.slice(0,shown).forEach(p=>{if(p.year!==last){last=p.year;html+='<div class="pub-year">'+esc(p.year)+'</div>'}
-  html+='<div class="pub"><h3>'+esc(p.title)+'</h3><p>'+esc(p.authors)+(p.journal?' · <i>'+esc(p.journal)+'</i>':'')+'</p>'+(p.link?'<a href="'+esc(p.link)+'" target="_blank" rel="noopener">YAYINI GÖRÜNTÜLE →</a>':'')+'</div>'});
- el('pl').innerHTML=html||'<p>Sonuç bulunamadı.</p>';
+  html+='<div class="pub"><h3>'+esc(p.title)+'</h3><p>'+esc(p.authors)+(p.journal?' · <i>'+esc(p.journal)+'</i>':'')+'</p>'+(p.link?'<a href="'+esc(p.link)+'" target="_blank" rel="noopener">'+TX('view')+'</a>':'')+'</div>'});
+ el('pl').innerHTML=html||'<p>'+TX('none')+'</p>';
  el('pm').style.display=f.length>shown?'block':'none';
 }
 el('pq').addEventListener('input',()=>{shown=30;render()});el('py').addEventListener('change',()=>{shown=30;render()});
 el('pm').onclick=()=>{shown+=40;render()};
+window.__pubsRefresh=()=>{if(pubs.length)render()};
 })();
 
 /* GALLERY */
@@ -779,16 +843,16 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 /* ACCORDION */
 (()=>{
 const ids=['yolculuk','egitim','yayinlar','kitaplar'];
-function setOpen(s,o){s.classList.toggle('collapsed',!o);const b=s.querySelector('.acc-btn');b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Kapat ':b.dataset.label+' ';
+function setOpen(s,o){s.classList.toggle('collapsed',!o);const b=s.querySelector('.acc-btn');b.setAttribute('aria-expanded',o);b.firstChild.textContent=(o?TX('close'):TX('acc_'+s.id))+' ';
  if(o){s.querySelectorAll('.reveal').forEach(e=>e.classList.add('in','done'));setTimeout(()=>dispatchEvent(new Event('scroll')),600)}}
 ids.forEach(id=>{const s=document.getElementById(id);if(!s)return;const w=s.querySelector('.wrap'),head=w.querySelector('.sec-head');
  const body=document.createElement('div');body.className='acc-body';const inn=document.createElement('div');inn.className='acc-in';
  [...w.children].filter(c=>c!==head).forEach(c=>inn.appendChild(c));body.appendChild(inn);w.appendChild(body);
- const lab={yolculuk:'Kariyeri göster',egitim:'Eğitimi göster',yayinlar:'Yayınları göster',kitaplar:'Kitapları göster'}[id];
+ const lab=TX('acc_'+id);
  const b=document.createElement('button');b.className='acc-btn';b.type='button';b.dataset.label=lab;b.innerHTML=lab+' <i></i>';b.firstChild.textContent=lab+' ';
  b.setAttribute('aria-controls',id);head.appendChild(b);s.classList.add('acc-sec');
  b.onclick=()=>setOpen(s,s.classList.contains('collapsed'));
- setOpen(s,false);
+ setOpen(s,false);ACCS.push(()=>setOpen(s,!s.classList.contains('collapsed')));
  s.querySelectorAll('.acc-in .reveal').forEach(e=>e.classList.add('in','done'));
 });
 function openFor(hash){const s=document.getElementById((hash||'').slice(1));if(s&&s.classList.contains('acc-sec')&&s.classList.contains('collapsed'))setOpen(s,true)}
@@ -812,6 +876,44 @@ document.querySelectorAll('.card,.edu-card,.pt').forEach(c=>{
  c.addEventListener('mouseleave',()=>c.style.transform='')});
 const hero=document.querySelector('.hero');
 hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
+})();
+
+/* LANGUAGE */
+(()=>{
+const AT=[];
+document.querySelectorAll('[data-i]').forEach(e=>{I18N.tr.s[e.dataset.i]=e.innerHTML});
+document.querySelectorAll('[data-ia]').forEach(e=>e.dataset.ia.split('|').forEach(p=>{const [at,id]=p.split('=');I18N.tr.a[id]=e.getAttribute(at);AT.push([e,at,id])}));
+const lw=document.querySelector('.lang'),lb=document.getElementById('langbtn'),lm=document.getElementById('langmenu'),lc=document.getElementById('langcode');
+const bg=document.querySelector('.burger'),nv=document.getElementById('menu'),mqe=document.getElementById('mq');
+lm.innerHTML=LANGS.map(l=>'<li role="presentation"><button type="button" role="option" data-l="'+l[0]+'" lang="'+l[0]+'"><span>'+l[1]+'</span><small>'+l[2]+'</small></button></li>').join('');
+const close=()=>{lw.classList.remove('open');lb.setAttribute('aria-expanded','false')};
+lb.addEventListener('click',e=>{e.stopPropagation();const o=lw.classList.toggle('open');lb.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!lw.contains(e.target))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+(()=>{const slot=document.querySelector('.lang-li'),bar=document.querySelector('.nav'),mq=matchMedia('(max-width:1200px)');const place=()=>{if(mq.matches)bar.insertBefore(lw,bg);else slot.appendChild(lw)};place();mq.addEventListener('change',place)})();
+lm.addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b){setLang(b.dataset.l,true);close();nv.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+const loaded={};
+function load(c){return loaded[c]||(loaded[c]=new Promise((ok,no)=>{if(I18N.L[c])return ok();const s=document.createElement('script');s.src='lang/'+c+'.js?v=1';s.onload=ok;s.onerror=()=>{delete loaded[c];no()};document.head.appendChild(s)}))}
+function buildMq(){const a=TX('mq');mqe.innerHTML=a.concat(a).map(x=>'<span>'+x+'</span>').join('')}
+async function setLang(c,save){
+ if(!LANGS.some(l=>l[0]===c))c='tr';
+ if(c!=='tr'){try{await load(c)}catch(e){c='tr'}}
+ I18N.cur=c;const L=Lg()||{};
+ if(save){try{localStorage.setItem('lang',c)}catch(e){}}
+ const de=document.documentElement;de.lang=c;de.dir=L.dir||'ltr';
+ document.querySelectorAll('[data-i]').forEach(e=>{const id=e.dataset.i,t=c==='tr'?I18N.tr.s[id]:(L.s&&L.s[id]);e.innerHTML=t!==undefined?t:I18N.tr.s[id]});
+ AT.forEach(([e,at,id])=>{const t=c==='tr'?I18N.tr.a[id]:(L.a&&L.a[id]);e.setAttribute(at,t!==undefined?t:I18N.tr.a[id])});
+ lc.textContent=LANGS.find(l=>l[0]===c)[2];
+ lm.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.l===c));
+ document.title=TX('title');
+ [['meta[name=description]','desc'],['meta[property="og:title"]','ogtitle'],['meta[property="og:description"]','ogdesc']].forEach(([q,k])=>{const m=document.querySelector(q);if(m)m.setAttribute('content',TX(k))});
+ buildMq();ACCS.forEach(f=>f());window.__pubsRefresh&&window.__pubsRefresh();refreshDlg();
+ setTimeout(()=>dispatchEvent(new Event('scroll')),50)}
+window.setLang=setLang;
+let c='tr';
+try{const q=new URLSearchParams(location.search).get('lang');if(q&&LANGS.some(l=>l[0]===q))c=q;else{const sv=localStorage.getItem('lang');if(sv&&LANGS.some(l=>l[0]===sv))c=sv;else{const n=(navigator.language||'tr').slice(0,2).toLowerCase();if(LANGS.some(l=>l[0]===n))c=n}}}catch(e){}
+lm.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.l==='tr'));
+if(c!=='tr')setLang(c,false);
 })();
 </script>
 </body>
