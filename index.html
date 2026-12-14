@@ -288,6 +288,19 @@ dialog#lb{background:transparent;box-shadow:none;width:auto;max-width:96vw;overf
 .card .ic .dr{stroke-dasharray:1;stroke-dashoffset:0}
 @media (min-width:1000px){.card{padding:40px 36px;background:linear-gradient(180deg,#fff,#fbfaf6)}.card h3{font-size:1.5rem}}
 .card[style*="--ink"] .ic{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;box-shadow:none}
+
+/* ACCORDION SECTIONS */
+.acc-sec.collapsed{padding-block:54px!important}
+.acc-sec .sec-head{position:relative}
+.acc-sec.collapsed .sec-head{margin-bottom:0!important}
+.acc-btn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 22px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 .92rem var(--sans,inherit);cursor:pointer;transition:.25s}
+.acc-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.acc-btn i{display:inline-block;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:.3s}
+.acc-sec:not(.collapsed) .acc-btn i{transform:rotate(-135deg) translateY(-2px)}
+.acc-sec .sec-head.center .acc-btn{margin-inline:auto}
+.acc-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s ease,opacity .4s ease;margin-top:50px}
+.acc-sec.collapsed .acc-body{grid-template-rows:0fr;opacity:0;margin-top:0;pointer-events:none}
+.acc-body>.acc-in{overflow:hidden;min-height:0}
 /* MOTION CSS */
 #prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--accent));z-index:100}
 .hero{background:radial-gradient(1200px 700px at 78% 40%,#1f3a80 0%,var(--ink) 62%)}
@@ -766,6 +779,26 @@ g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')g.scrollBy({left:step()
 g.querySelectorAll('img').forEach(i=>i.addEventListener('click',()=>{li.src=i.src;lb.showModal()}));
 document.getElementById('lbx').onclick=()=>lb.close();
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+})();
+
+/* ACCORDION */
+(()=>{
+const ids=['yolculuk','egitim','yayinlar','kitaplar'];
+function setOpen(s,o){s.classList.toggle('collapsed',!o);const b=s.querySelector('.acc-btn');b.setAttribute('aria-expanded',o);b.firstChild.textContent=o?'Kapat ':b.dataset.label+' ';
+ if(o){s.querySelectorAll('.reveal').forEach(e=>e.classList.add('in','done'));setTimeout(()=>dispatchEvent(new Event('scroll')),600)}}
+ids.forEach(id=>{const s=document.getElementById(id);if(!s)return;const w=s.querySelector('.wrap'),head=w.querySelector('.sec-head');
+ const body=document.createElement('div');body.className='acc-body';const inn=document.createElement('div');inn.className='acc-in';
+ [...w.children].filter(c=>c!==head).forEach(c=>inn.appendChild(c));body.appendChild(inn);w.appendChild(body);
+ const lab={yolculuk:'Kariyeri göster',egitim:'Eğitimi göster',yayinlar:'Yayınları göster',kitaplar:'Kitapları göster'}[id];
+ const b=document.createElement('button');b.className='acc-btn';b.type='button';b.dataset.label=lab;b.innerHTML=lab+' <i></i>';b.firstChild.textContent=lab+' ';
+ b.setAttribute('aria-controls',id);head.appendChild(b);s.classList.add('acc-sec');
+ b.onclick=()=>setOpen(s,s.classList.contains('collapsed'));
+ setOpen(s,false);
+ s.querySelectorAll('.acc-in .reveal').forEach(e=>e.classList.add('in','done'));
+});
+function openFor(hash){const s=document.getElementById((hash||'').slice(1));if(s&&s.classList.contains('acc-sec')&&s.classList.contains('collapsed'))setOpen(s,true)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)openFor(a.getAttribute('href'))});
+addEventListener('hashchange',()=>openFor(location.hash));openFor(location.hash);
 })();
 /* MOTION */
 (()=>{
