@@ -259,6 +259,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .book span{font-size:.85rem;font-weight:600;color:var(--teal)}
 @media (max-width:1000px){.book-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.pub-tools{grid-template-columns:1fr 1fr}.pub-tools input{grid-column:1/-1}.book-grid{gap:12px}.book{padding:12px}}
+
+/* CAREER PHOTOS */
+.about-card .portrait{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top;border-radius:16px;margin-bottom:22px;display:block}
+.tl-item img{display:block;width:100%;max-width:360px;border-radius:14px;margin-top:12px;box-shadow:0 14px 30px -18px rgba(12,22,51,.5)}
+.gal-wrap{margin-top:60px;min-width:0}
+.gal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.gal-head h3{font-size:1.4rem}
+.gbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem;cursor:pointer;margin-left:8px}
+.gbtn:hover{background:var(--ink);color:#fff}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;min-width:0}
+.gal img{height:300px;width:auto;flex:none;border-radius:14px;scroll-snap-align:start;cursor:zoom-in;transition:transform .3s}
+.gal img:hover{transform:scale(1.02)}
+dialog#lb{background:transparent;box-shadow:none;width:auto;max-width:96vw;overflow:visible}
+@media (max-width:600px){.gal img{height:220px}}
 /* MOTION CSS */
 #prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--accent));z-index:100}
 .hero{background:radial-gradient(1200px 700px at 78% 40%,#1f3a80 0%,var(--ink) 62%)}
@@ -366,6 +380,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       </div>
     </div>
     <aside class="about-card reveal">
+      <img class="portrait" src="career/01.jpg" alt="Prof. Dr. Celal Buğra Sezen" width="500" height="570">
       <h3>Yaklaşımım</h3>
       <p>Her hasta için önce doğru tanı, sonra en az travma ile en etkili tedavi.</p>
       <ul>
@@ -423,18 +438,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       <div class="tl-item"><time>2008</time><p>Ankara Üniversitesi Tıp Fakültesi'nden mezun oldu.</p></div>
       <div class="tl-item"><time>2009</time><p>Gazi Üniversitesi Tıp Fakültesi Göğüs Cerrahisi Anabilim Dalı'nda asistan olarak başladı.</p></div>
       <div class="tl-item"><time>2012</time><p>Burslu olarak Fransa'da Covidien endoskopik cerrahi eğitimi aldı.</p></div>
-      <div class="tl-item"><time>2014</time><p>Harvard'a bağlı Massachusetts General Hospital'da Prof. Dr. Douglas J. Mathisen yanında çalıştı.</p></div>
+      <div class="tl-item"><time>2014</time><p>Harvard'a bağlı Massachusetts General Hospital'da Prof. Dr. Douglas J. Mathisen yanında çalıştı.</p><img src="career/16.jpg" alt="Massachusetts General Hospital önünde" loading="lazy"></div>
       <div class="tl-item"><time>2015</time><p>Ağrı Devlet Hastanesi'nde zorunlu hizmetini tamamladı; Eylül'de Yedikule Göğüs Hastalıkları ve Göğüs Cerrahisi Eğitim ve Araştırma Hastanesi'nde çalışmaya başladı.</p></div>
       <div class="tl-item"><time>2019</time><p>Türkiye Göğüs Cerrahisi Board'unu aldı; Shanghai Pulmonary Hospital'da Dr. Diego Rivas'tan uniportal VATS eğitimi gördü.</p></div>
-      <div class="tl-item hl"><time>2020</time><p>Doçentlik unvanını aldı. Türkiye'deki ilk cerrah destekli robotik cerrahi ameliyatını başlattı. Torasik Cerrahi Akademi eğitim platformunu kurdu.</p></div>
+      <div class="tl-item hl"><time>2020</time><p>Doçentlik unvanını aldı. Türkiye'deki ilk cerrah destekli robotik cerrahi ameliyatını başlattı. Torasik Cerrahi Akademi eğitim platformunu kurdu.</p><img src="career/06.jpg" alt="Torasik Cerrahi Akademi canlı cerrahi eğitimi afişi" loading="lazy"></div>
       <div class="tl-more">
         <div class="tl-item"><time>2021</time><p>Robotik kol teknolojisi konusunda mentorluk sertifikası verildi.</p></div>
         <div class="tl-item"><time>2022</time><p>ASYOD Derneği Yönetim Kurulu üyesi oldu.</p></div>
-        <div class="tl-item"><time>2023</time><p>Çin'deki Master Class sempozyumunda konuşmacı olarak davet edildi ve cerrah destekli robotik cerrahiyi anlattı. Beijing Üniversitesi'nde Göğüs Cerrahisi Master Class eğitimine katıldı. 2. Shanghai Pulmonoloji Sempozyumu'na konuşmacı olarak davet edildi.</p></div>
+        <div class="tl-item"><time>2023</time><p>Çin'deki Master Class sempozyumunda konuşmacı olarak davet edildi ve cerrah destekli robotik cerrahiyi anlattı. Beijing Üniversitesi'nde Göğüs Cerrahisi Master Class eğitimine katıldı. 2. Shanghai Pulmonoloji Sempozyumu'na konuşmacı olarak davet edildi.</p><img src="career/02.jpg" alt="Çin'de Master Class eğitimi" loading="lazy"></div>
       </div>
       <div class="tl-item hl"><time>2026</time><p>Sağlık Bilimleri Üniversitesi'nde Profesör unvanını aldı.</p></div>
     </div>
     <button class="btn btn-dark tl-btn" id="tlbtn">Tümünü göster</button>
+    <div class="gal-wrap reveal">
+      <div class="gal-head"><h3>Kariyerden kareler</h3><div><button class="gbtn" id="gprev" aria-label="Önceki fotoğraflar">←</button><button class="gbtn" id="gnext" aria-label="Sonraki fotoğraflar">→</button></div></div>
+      <div class="gal" id="gal" tabindex="0" aria-label="Fotoğraf galerisi"><img src="career/02.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/03.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/05.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/06.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/07.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/08.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/09.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/10.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/11.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/12.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/13.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/14.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/15.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/16.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/17.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/18.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/19.jpg" alt="Kariyerden bir kare" loading="lazy"><img src="career/20.jpg" alt="Kariyerden bir kare" loading="lazy"></div>
+    </div>
   </div>
 </section>
 
@@ -505,6 +524,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 <a class="fab" href="https://wa.me/905531605531" target="_blank" rel="noopener" aria-label="WhatsApp ile iletişim">💬</a>
 
+<dialog class="dz" id="lb" aria-label="Fotoğraf"><button class="dz-x" id="lbx" aria-label="Kapat" style="color:#fff;background:rgba(0,0,0,.4)">×</button><img id="lbi" alt="" style="display:block;max-width:92vw;max-height:88vh;margin:auto"></dialog>
 <dialog class="dz" id="dz" aria-labelledby="dzt">
   <div class="dz-head"><button class="dz-x" id="dzx" aria-label="Kapat">×</button><h2 id="dzt"></h2><p id="dzl"></p></div>
   <div class="dz-body" id="dzb"></div>
@@ -719,6 +739,18 @@ function render(){
 }
 el('pq').addEventListener('input',()=>{shown=30;render()});el('py').addEventListener('change',()=>{shown=30;render()});
 el('pm').onclick=()=>{shown+=40;render()};
+})();
+
+/* GALLERY */
+(()=>{
+const g=document.getElementById('gal'),lb=document.getElementById('lb'),li=document.getElementById('lbi');
+const step=()=>Math.max(260,g.clientWidth*.8);
+document.getElementById('gprev').onclick=()=>g.scrollBy({left:-step(),behavior:'smooth'});
+document.getElementById('gnext').onclick=()=>g.scrollBy({left:step(),behavior:'smooth'});
+g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')g.scrollBy({left:step(),behavior:'smooth'});if(e.key==='ArrowLeft')g.scrollBy({left:-step(),behavior:'smooth'})});
+g.querySelectorAll('img').forEach(i=>i.addEventListener('click',()=>{li.src=i.src;lb.showModal()}));
+document.getElementById('lbx').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 })();
 /* MOTION */
 (()=>{
