@@ -238,6 +238,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   nav ul.open{display:flex}
   nav a{color:var(--text)!important}
 }
+
+/* PUBS & BOOKS */
+.pub-tools{display:grid;grid-template-columns:1fr 170px auto;gap:12px;align-items:center;margin-bottom:24px}
+.pub-tools input,.pub-tools select{padding:13px 15px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.pub-count{color:var(--teal);font-family:var(--serif);font-size:1.1rem;white-space:nowrap}
+.pub-year{font-family:var(--serif);font-size:1.6rem;color:var(--ink);margin:30px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.pub{padding:16px 0;border-bottom:1px solid var(--line)}
+.pub h3{font-family:var(--serif);font-size:1.1rem;line-height:1.35;margin-bottom:4px}
+.pub p{font-size:.88rem;color:var(--muted)}
+.pub a{font-size:.8rem;font-weight:600;color:var(--teal);text-decoration:none;letter-spacing:.04em}
+.pub a:hover{text-decoration:underline}
+.books{background:var(--sand)}
+.book-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.book{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;transition:.3s}
+.book:hover{transform:translateY(-6px);box-shadow:0 24px 50px -24px rgba(12,22,51,.35)}
+.book img{width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--sand);border-radius:10px;margin-bottom:14px}
+.book h3{font-size:1.02rem;margin-bottom:6px}
+.book p{font-size:.82rem;color:var(--muted);flex:1;margin-bottom:10px}
+.book span{font-size:.85rem;font-weight:600;color:var(--teal)}
+@media (max-width:1000px){.book-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.pub-tools{grid-template-columns:1fr 1fr}.pub-tools input{grid-column:1/-1}.book-grid{gap:12px}.book{padding:12px}}
 /* MOTION CSS */
 #prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--accent));z-index:100}
 .hero{background:radial-gradient(1200px 700px at 78% 40%,#1f3a80 0%,var(--ink) 62%)}
@@ -288,7 +309,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
         <li><a href="#hastaliklar">Hastalıklar</a></li>
         <li><a href="#robotik">Robotik Cerrahi</a></li>
         <li><a href="#yolculuk">Kariyer</a></li>
-        <li><a href="#egitim">Eğitim &amp; Yayın</a></li>
+        <li><a href="#yayinlar">Yayınlar</a></li>
+        <li><a href="#kitaplar">Kitaplar</a></li>
         <li><a href="#iletisim" class="cta">Randevu / İletişim</a></li>
       </ul>
     </nav>
@@ -364,11 +386,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       <p>Aşağıdaki başlıklarda hastalığın ne olduğunu, nasıl tanı konduğunu ve güncel cerrahi tedavi seçeneklerini öğrenebilirsiniz.</p>
     </div>
     <div class="cards">
-      <article class="card reveal"><div class="ic">🫁</div><h3>Akciğer Kanseri</h3><p>Tanı ve evrelemeden cerrahi tedavi seçeneklerine kadar süreç. Şüpheli akciğer nodülü değerlendirmesi, minimal invaziv yaklaşımlar ve kişiye özel tedavi planlaması.</p><a href="https://www.bugrasezen.com/blank">Detaylı bilgi →</a></article>
-      <article class="card reveal"><div class="ic">🦴</div><h3>Pektus Hastalığı</h3><p>Pektus ekskavatum ve pektus karinatum gibi göğüs duvarı deformitelerinde modern tanı ve cerrahi tedavi seçenekleri.</p><a href="https://www.bugrasezen.com/blank">Detaylı bilgi →</a></article>
-      <article class="card reveal"><div class="ic">💧</div><h3>Sempatektomi</h3><p>Aşırı terleme başta olmak üzere sempatik sinir sistemiyle ilişkili durumlarda, torakoskopik tekniklerle küçük kesilerden uygulanan minimal invaziv yöntem.</p><a href="https://www.bugrasezen.com/blank">Detaylı bilgi →</a></article>
-      <article class="card reveal"><div class="ic">🔬</div><h3>Mezotelyoma</h3><p>Çoğunlukla plevradan gelişen nadir bir tümör. Erken tanı, doğru evreleme ve multidisipliner değerlendirme tedavi planının temelidir.</p><a href="https://www.bugrasezen.com/blank">Detaylı bilgi →</a></article>
-      <article class="card reveal"><div class="ic">🌬️</div><h3>Pnömotoraks</h3><p>Akciğer ile göğüs duvarı arasında hava birikmesi sonucu akciğerin sönmesi. Doğru tanı ve uygun tedaviyle çoğu hastada güvenli sonuç alınır.</p><a href="https://www.bugrasezen.com/blank">Detaylı bilgi →</a></article>
+      <article class="card reveal"><div class="ic">🫁</div><h3>Akciğer Kanseri</h3><p>Tanı ve evrelemeden cerrahi tedavi seçeneklerine kadar süreç. Şüpheli akciğer nodülü değerlendirmesi, minimal invaziv yaklaşımlar ve kişiye özel tedavi planlaması.</p><a href="#hastaliklar">Detaylı bilgi →</a></article>
+      <article class="card reveal"><div class="ic">🦴</div><h3>Pektus Hastalığı</h3><p>Pektus ekskavatum ve pektus karinatum gibi göğüs duvarı deformitelerinde modern tanı ve cerrahi tedavi seçenekleri.</p><a href="#hastaliklar">Detaylı bilgi →</a></article>
+      <article class="card reveal"><div class="ic">💧</div><h3>Sempatektomi</h3><p>Aşırı terleme başta olmak üzere sempatik sinir sistemiyle ilişkili durumlarda, torakoskopik tekniklerle küçük kesilerden uygulanan minimal invaziv yöntem.</p><a href="#hastaliklar">Detaylı bilgi →</a></article>
+      <article class="card reveal"><div class="ic">🔬</div><h3>Mezotelyoma</h3><p>Çoğunlukla plevradan gelişen nadir bir tümör. Erken tanı, doğru evreleme ve multidisipliner değerlendirme tedavi planının temelidir.</p><a href="#hastaliklar">Detaylı bilgi →</a></article>
+      <article class="card reveal"><div class="ic">🌬️</div><h3>Pnömotoraks</h3><p>Akciğer ile göğüs duvarı arasında hava birikmesi sonucu akciğerin sönmesi. Doğru tanı ve uygun tedaviyle çoğu hastada güvenli sonuç alınır.</p><a href="#hastaliklar">Detaylı bilgi →</a></article>
       <article class="card reveal" style="background:var(--ink);color:#fff;border-color:var(--ink)"><div class="ic">💬</div><h3>Başka bir sorunuz mu var?</h3><p style="color:rgba(255,255,255,.75)">Raporlarınızla birlikte yazın, durumunuzu birlikte değerlendirelim.</p><a href="#iletisim" style="color:var(--mint)">İletişime geçin →</a></article>
     </div>
   </div>
@@ -427,7 +449,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       <div class="edu-card reveal"><b>60+</b><h3>Bilimsel makale</h3><p>Ulusal ve uluslararası dergilerde yayımlanmış çalışmalar.</p></div>
       <div class="edu-card reveal"><b>▶</b><h3>YouTube kanalı</h3><p>Hastalıklar ve ameliyatlar hakkında bilgilendirici videolar. <a href="https://youtube.com/c/bugrasezen" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">Kanala git →</a></p></div>
     </div>
-    <p class="reveal" style="margin-top:28px;color:var(--muted)">Yayın ve kitap listesi için <a href="https://www.bugrasezen.com/yayinlar" style="color:var(--teal);font-weight:600">yayınlar sayfasını</a> ziyaret edebilirsiniz.</p>
+    
+  </div>
+</section>
+
+
+<section id="yayinlar">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Akademik Yayınlar</span><h2>Bilimsel yayınlar</h2><p>Göğüs cerrahisi, akciğer kanseri, minimal invaziv cerrahi, trakea cerrahisi ve göğüs duvarı alanında yayınlar. Başlık, yazar veya dergiye göre arayın.</p></div>
+    <div class="pub-tools reveal"><input id="pq" type="search" placeholder="Yayın ara…" aria-label="Yayın ara"><select id="py" aria-label="Yıl"><option value="">Tüm yıllar</option></select><span id="pc" class="pub-count"></span></div>
+    <div id="pl" class="pub-list"></div>
+    <button class="btn btn-dark" id="pm" style="margin:26px auto 0;display:none">Daha fazla göster</button>
+    <p class="reveal" style="margin-top:22px;color:var(--muted)">Tam liste: <a href="https://scholar.google.com/citations?user=AoRQAawAAAAJ&hl=tr" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">Google Scholar profili</a></p>
+  </div>
+</section>
+
+<section class="books" id="kitaplar">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Kitaplar</span><h2>Editörlüğünü yaptığı kitaplar</h2></div>
+    <div class="book-grid"><a class="book reveal" href="http://ghs.asyod.org/Konular/22" target="_blank" rel="noopener"><img src="books/mediasten.png" alt="Mediasten Hastalıkları kitap kapağı" loading="lazy"><h3>Mediasten Hastalıkları</h3><p>Güncel Göğüs Hastalıkları Serisi, 2020</p><span>İncele →</span></a><a class="book reveal" href="https://akademisyen.com/-9786258299823" target="_blank" rel="noopener"><img src="books/gogus-cerrahisi.jpg" alt="Göğüs Cerrahisi kitap kapağı" loading="lazy"><h3>Göğüs Cerrahisi</h3><p>Editörler: Prof. Dr. Muzaffer Metin, Prof. Dr. Levent Cansever, Doç. Dr. Celal Buğra Sezen</p><span>İncele →</span></a><a class="book reveal" href="https://books.akademisyen.net/index.php/akya/catalog/download/302/303/7668?inline=1" target="_blank" rel="noopener"><img src="books/plevra.jpg" alt="Olgularla Plevra Hastalıkları ve Cerrahi Tedavisi kitap kapağı" loading="lazy"><h3>Olgularla Plevra Hastalıkları ve Cerrahi Tedavisi</h3><p>Editörler: Prof. Dr. Muzaffer Metin, Doç. Dr. Celal Buğra Sezen</p><span>İncele →</span></a><a class="book reveal" href="https://books.akademisyen.net/index.php/akya/catalog/book/61" target="_blank" rel="noopener"><img src="books/toraks-acilleri.jpg" alt="Toraks Acillerine Yaklaşım kitap kapağı" loading="lazy"><h3>Toraks Acillerine Yaklaşım</h3><p>Editörler: Doç. Dr. Celal Buğra Sezen, Op. Dr. Anıl Gökçe</p><span>İncele →</span></a><a class="book reveal" href="https://scholar.google.com/citations?user=AoRQAawAAAAJ&hl=tr" target="_blank" rel="noopener"><img src="books/minimal-invazif-torasik.jpg" alt="Minimal İnvazif Torasik Yaklaşımlar kitap kapağı" loading="lazy"><h3>Minimal İnvazif Torasik Yaklaşımlar</h3><p>Editörler: Prof. Dr. Muzaffer Metin, Doç. Dr. Celal Buğra Sezen</p><span>İncele →</span></a><a class="book reveal" href="http://ghskitap.asyod.org/Konular/33" target="_blank" rel="noopener"><img src="books/pektus.png" alt="Olgularla Pektus Deformitelerine Yaklaşım kitap kapağı" loading="lazy"><h3>Olgularla Pektus Deformitelerine Yaklaşım</h3><p>Güncel Göğüs Hastalıkları Serisi, ASYOD</p><span>İncele →</span></a><a class="book reveal" href="http://ghs.asyod.org/Konular/18" target="_blank" rel="noopener"><img src="books/minimal-invaziv-gogus.jpg" alt="Minimal İnvaziv Göğüs Cerrahisi kitap kapağı" loading="lazy"><h3>Minimal İnvaziv Göğüs Cerrahisi</h3><p>Güncel Göğüs Hastalıkları Serisi, 2019</p><span>İncele →</span></a><a class="book reveal" href="http://ghskitap.asyod.org/Dosyalar/GHS/Icerikler/2024-1.pdf" target="_blank" rel="noopener"><img src="books/vats-segmentektomi.jpg" alt="VATS Segmentektomi kitap kapağı" loading="lazy"><h3>VATS Segmentektomi</h3><p>Güncel Göğüs Hastalıkları Serisi, ASYOD</p><span>İncele →</span></a></div>
   </div>
 </section>
 
@@ -660,6 +700,26 @@ document.getElementById('form').onsubmit=e=>{e.preventDefault();
 const g=id=>document.getElementById(id).value.trim();
 const t=`Merhaba, ben ${g('n')}. Telefon: ${g('p')}\n\n${g('m')}`;
 window.open('https://wa.me/905531605531?text='+encodeURIComponent(t),'_blank','noopener');};
+
+/* PUBLICATIONS */
+(()=>{
+const el=id=>document.getElementById(id);let pubs=[],shown=30;
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+fetch('pubs.json').then(r=>r.json()).then(d=>{pubs=d;
+ [...new Set(d.map(p=>p.year))].sort((a,b)=>b-a).forEach(y=>{const o=document.createElement('option');o.value=y;o.textContent=y;el('py').appendChild(o)});render()}).catch(()=>{el('pl').innerHTML='<p>Yayın listesi yüklenemedi.</p>'});
+function render(){
+ const q=el('pq').value.trim().toLocaleLowerCase('tr-TR'),y=el('py').value;
+ const f=pubs.filter(p=>(!y||String(p.year)===y)&&(!q||[p.title,p.authors,p.journal,p.year].join(' ').toLocaleLowerCase('tr-TR').includes(q)));
+ el('pc').textContent=f.length+' yayın';
+ let html='',last=null;
+ f.slice(0,shown).forEach(p=>{if(p.year!==last){last=p.year;html+='<div class="pub-year">'+esc(p.year)+'</div>'}
+  html+='<div class="pub"><h3>'+esc(p.title)+'</h3><p>'+esc(p.authors)+(p.journal?' · <i>'+esc(p.journal)+'</i>':'')+'</p>'+(p.link?'<a href="'+esc(p.link)+'" target="_blank" rel="noopener">YAYINI GÖRÜNTÜLE →</a>':'')+'</div>'});
+ el('pl').innerHTML=html||'<p>Sonuç bulunamadı.</p>';
+ el('pm').style.display=f.length>shown?'block':'none';
+}
+el('pq').addEventListener('input',()=>{shown=30;render()});el('py').addEventListener('change',()=>{shown=30;render()});
+el('pm').onclick=()=>{shown+=40;render()};
+})();
 /* MOTION */
 (()=>{
 const prog=document.getElementById('prog'),tl=document.getElementById('tl');
