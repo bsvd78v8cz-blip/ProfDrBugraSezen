@@ -453,7 +453,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Prof. Dr. Celal Buğra Sezen</span>
+    <span>© 2026 Prof. Dr. Celal Buğra Sezen · Anatomik veri: <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener" style="color:#cfe0ff">BodyParts3D</a>, © DBCLS, CC BY-SA 2.1 JP (akciğer segmentleri ve trakea)</span>
     <div class="social">
       <a href="https://youtube.com/c/bugrasezen" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.linkedin.com/in/bugrasezen/" target="_blank" rel="noopener">LinkedIn</a>
@@ -562,7 +562,7 @@ document.querySelectorAll('.card').forEach(c=>{const k=map[c.querySelector('h3')
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(D[k])openD(k,false)});
 if(D[location.hash.slice(1)])openD(location.hash.slice(1),false);
 
-/* HERO LUNG 3D */
+/* HERO LUNG 3D (BodyParts3D airway + derived lung shells) */
 (()=>{
 const cv=document.getElementById('lung');
 if(!window.THREE||!cv)return;
@@ -572,94 +572,60 @@ const renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
 renderer.outputEncoding=T.sRGBEncoding;
 const scene=new T.Scene();
-const cam=new T.PerspectiveCamera(32,1,0.1,60);
-scene.add(new T.AmbientLight(0xbfd0ff,0.55));
-const key=new T.DirectionalLight(0xfff0e0,1.5);key.position.set(-3,4,6);scene.add(key);
-const fill=new T.DirectionalLight(0x6f94ff,0.7);fill.position.set(5,-1,3);scene.add(fill);
-const rim=new T.DirectionalLight(0xff9ab0,0.9);rim.position.set(0,2,-6);scene.add(rim);
-
-const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const cam=new T.PerspectiveCamera(30,1,0.1,60);
+scene.add(new T.AmbientLight(0xbfd0ff,0.6));
+const key=new T.DirectionalLight(0xfff0e0,1.25);key.position.set(-3,4,6);scene.add(key);
+const fill=new T.DirectionalLight(0x6f94ff,0.8);fill.position.set(5,-1,3);scene.add(fill);
+const rim=new T.DirectionalLight(0xff9ab0,1.0);rim.position.set(0,2,-6);scene.add(rim);
+const model=new T.Group();scene.add(model);
+const lobeCol=[[.93,.5,.52],[.9,.44,.48],[.8,.36,.44]].map(c=>new T.Color(c[0],c[1],c[2]));
 const hash=(x,y,z)=>{const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)};
-const lerp=(a,b,t)=>a+(b-a)*t;
-function vn(x,y,z){const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=x-xi,yf=y-yi,zf=z-zi;
- const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf);
- return lerp(lerp(lerp(hash(xi,yi,zi),hash(xi+1,yi,zi),u),lerp(hash(xi,yi+1,zi),hash(xi+1,yi+1,zi),u),v),
-  lerp(lerp(hash(xi,yi,zi+1),hash(xi+1,yi,zi+1),u),lerp(hash(xi,yi+1,zi+1),hash(xi+1,yi+1,zi+1),u),v),w)}
-
-function lungGeo(left){
- const g=new T.SphereGeometry(1,120,120);
- const pos=g.attributes.position,n=pos.count,col=new Float32Array(n*3);
- const W=left?.55:.62;
- for(let i=0;i<n;i++){
-  const px=pos.getX(i),py=pos.getY(i),pz=pos.getZ(i);
-  const u=(py+1)/2;
-  const wf=u<.35?.8+.2*(u/.35):1-.74*Math.pow((u-.35)/.65,1.5);
-  let x=px*W*wf*(px<0?.42:1),y=py*1.3,z=pz*.82*wf;
-  const hm=sm(0,-.7,px);
-  x+=.2*Math.exp(-((y-.2)*(y-.2)/.12+z*z/.2))*hm;                // hilum
-  y+=.3*sm(-.5,-1,py)*(1-Math.min(1,Math.hypot(px,pz)*1.2));      // diaphragm concavity
-  if(left)x+=.34*Math.exp(-((y+.3)*(y+.3)/.15))*sm(.1,.8,pz)*hm;  // cardiac notch
-  const go=y+1.15*z-.02;
-  const gO=Math.exp(-(go*go)/.005);
-  let gH=0;if(!left){const gh=y-.4;gH=Math.exp(-(gh*gh)/.004)*sm(-.1,.3,z)}
-  const gr=Math.max(gO,gH);
-  const nb=vn(x*3+5,y*3,z*3)*.05+vn(x*9,y*9,z*9)*.012-.035-.07*gr;
-  x*=1+nb;y*=1+nb;z*=1+nb;
-  pos.setXYZ(i,x,y,z);
-  // colour
-  let base;
-  if(go<0)base=[.82,.38,.44];else if(!left&&y<=.4)base=[.9,.46,.5];else base=[.93,.54,.55];
-  const m=vn(x*5+9,y*5,z*5)*.35+vn(x*14,y*14,z*14)*.15;
-  let k=.7+m*.55;
-  if(vn(x*18+3,y*18,z*18)>.8)k*=.78;
-  k*=1-.4*gr;
-  col[i*3]=Math.min(1,base[0]*k);
-  col[i*3+1]=Math.min(1,base[1]*k);
-  col[i*3+2]=Math.min(1,(base[2]+Math.max(0,-z)*.08)*k);
- }
- g.setAttribute('color',new T.BufferAttribute(col,3));
+let lungs=[],motes;
+function geo(buf,m,withCol){
+ const g=new T.BufferGeometry();
+ const q=new Uint16Array(buf,m.pos,m.nv*3),p=new Float32Array(m.nv*3);
+ for(let i=0;i<m.nv;i++){p[i*3]=q[i*3]*m.sc+m.mn[0];p[i*3+1]=q[i*3+1]*m.sc+m.mn[1];p[i*3+2]=q[i*3+2]*m.sc+m.mn[2]}
+ g.setAttribute('position',new T.BufferAttribute(p,3));
+ const idx=new Uint32Array(buf.slice(m.idx,m.idx+m.nf*12));
+ g.setIndex(new T.BufferAttribute(idx,1));
  g.computeVertexNormals();
- const nr=g.attributes.normal,map=new Map();
- for(let i=0;i<n;i++){const k=pos.getX(i).toFixed(4)+','+pos.getY(i).toFixed(4)+','+pos.getZ(i).toFixed(4);let a=map.get(k);if(!a){a=[];map.set(k,a)}a.push(i)}
- map.forEach(a=>{if(a.length<2)return;let sx=0,sy=0,sz=0;for(const i of a){sx+=nr.getX(i);sy+=nr.getY(i);sz+=nr.getZ(i)}const l=Math.hypot(sx,sy,sz)||1;for(const i of a)nr.setXYZ(i,sx/l,sy/l,sz/l)});
+ // make normals face outward
+ const n=g.attributes.normal;let cx=0,cy=0,cz=0;for(let i=0;i<m.nv;i++){cx+=p[i*3];cy+=p[i*3+1];cz+=p[i*3+2]}cx/=m.nv;cy/=m.nv;cz/=m.nv;
+ let s=0;for(let i=0;i<m.nv;i+=7)s+=n.getX(i)*(p[i*3]-cx)+n.getY(i)*(p[i*3+1]-cy)+n.getZ(i)*(p[i*3+2]-cz);
+ if(false){for(let i=0;i<idx.length;i+=3){const t=idx[i+1];idx[i+1]=idx[i+2];idx[i+2]=t}g.setIndex(new T.BufferAttribute(idx,1));g.computeVertexNormals()}
+ if(withCol){
+  const c8=new Uint8Array(buf,m.col,m.nv*2),col=new Float32Array(m.nv*3),tmp=new T.Color();
+  for(let i=0;i<m.nv;i++){
+   const base=lobeCol[c8[i*2]],gr=0;
+   const mot=.8+.4*(c8[i*2+1]/255);
+   const k=mot*(1-.45*gr);
+   col[i*3]=Math.min(1,base.r*k);col[i*3+1]=Math.min(1,base.g*k);col[i*3+2]=Math.min(1,base.b*k)}
+  g.setAttribute('color',new T.BufferAttribute(col,3));
+ }
  return g;
 }
-const lungMat=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.4,metalness:0,clearcoat:.75,clearcoatRoughness:.28});
-const model=new T.Group();scene.add(model);
-const rLung=new T.Mesh(lungGeo(false),lungMat);rLung.position.set(-.7,0,0);
-const lLung=new T.Mesh(lungGeo(true),lungMat);lLung.position.set(.7,0,0);
-model.add(rLung,lLung);
+Promise.all([fetch('lungs.json').then(r=>r.json()),fetch('lungs.bin').then(r=>r.arrayBuffer())]).then(([meta,buf])=>{
+ const by={};meta.forEach(m=>by[m.name]=m);
+ const air=new T.Mesh(geo(buf,by.trachea,false),new T.MeshStandardMaterial({color:0xf3e6d2,roughness:.45}));
+ air.renderOrder=0;model.add(air);
+ const lm=new T.MeshPhysicalMaterial({vertexColors:true,roughness:.4,metalness:0,clearcoat:.7,clearcoatRoughness:.3});
+ {const m=new T.Mesh(geo(buf,by.segments,true),lm);model.add(m);lungs.push(m)}
+ model.position.y=.0;resize();
+}).catch(e=>console.warn('lung model failed',e));
 
-// airway
-const airMat=new T.MeshStandardMaterial({color:0xf3e6d2,roughness:.5});
-const tube=(pts,r,mat,seg=28)=>new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),seg,r,14,false),mat);
-model.add(tube([[0,2.05,-.05],[0,1.4,-.05],[0,.78,-.05]],.1,airMat));
-for(let i=0;i<13;i++){const t=new T.Mesh(new T.TorusGeometry(.108,.017,10,28),airMat);t.position.set(0,2.0-i*.095,-.05);t.rotation.x=Math.PI/2;model.add(t)}
-for(const s of [-1,1]){
- model.add(tube([[0,.78,-.05],[s*.16,.6,-.05],[s*.36,.4,-.02],[s*.52,.3,0]],.072,airMat));
- model.add(tube([[s*.36,.4,-.02],[s*.5,.58,.02],[s*.62,.72,.04]],.044,airMat,16));
- model.add(tube([[s*.42,.35,-.02],[s*.56,.12,.02],[s*.66,-.1,.04]],.044,airMat,16));
- model.add(tube([[s*.04,.95,.14],[s*.2,.6,.18],[s*.4,.38,.14],[s*.55,.28,.1]],.05,new T.MeshStandardMaterial({color:0x4d6fb0,roughness:.5})));
- model.add(tube([[s*.1,.5,.2],[s*.28,.25,.16],[s*.5,.12,.1]],.04,new T.MeshStandardMaterial({color:0xb23a48,roughness:.5}),18));
-}
-model.position.y=-.35;
-
-// floating motes
 const N=140,pp=new Float32Array(N*3);
-for(let i=0;i<N;i++){const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),r=2.4+Math.random()*1.8;pp[i*3]=r*Math.sin(b)*Math.cos(a);pp[i*3+1]=r*Math.cos(b)*.9;pp[i*3+2]=r*Math.sin(b)*Math.sin(a)}
+for(let i=0;i<N;i++){const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),r=2.5+Math.random()*1.8;pp[i*3]=r*Math.sin(b)*Math.cos(a);pp[i*3+1]=r*Math.cos(b)*.9;pp[i*3+2]=r*Math.sin(b)*Math.sin(a)}
 const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));
-const motes=new T.Points(pg,new T.PointsMaterial({color:0xcfe0ff,size:.045,transparent:true,opacity:.65,blending:T.AdditiveBlending,depthWrite:false}));
-scene.add(motes);
+motes=new T.Points(pg,new T.PointsMaterial({color:0xcfe0ff,size:.045,transparent:true,opacity:.65,blending:T.AdditiveBlending,depthWrite:false}));scene.add(motes);
 
 function resize(){const r=cv.getBoundingClientRect();if(!r.width)return;renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;
- const fitW=3.7,fitH=3.7,t=Math.tan(cam.fov*Math.PI/360);
- const d=Math.max(fitH/(2*t),fitW/cam.aspect/(2*t));cam.position.set(0,.25,d);cam.lookAt(0,.25,0);cam.updateProjectionMatrix()}
+ const fitW=4.3,fitH=4.1,t=Math.tan(cam.fov*Math.PI/360);
+ const d=Math.max(fitH/(2*t),fitW/cam.aspect/(2*t));cam.position.set(0,0,d);cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
 resize();addEventListener('resize',resize);
-let mx=0,my=0,tx=0,ty=0,drag=false,dx=0,vis=true;
+let mx=0,my=0,tx=0,ty=0,drag=false,dx=0,vis=true,userRot=0;
 document.querySelector('.hero').addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 cv.addEventListener('pointerdown',e=>{drag=true;dx=e.clientX});
 addEventListener('pointerup',()=>drag=false);
-let userRot=0;
 cv.addEventListener('pointermove',e=>{if(drag){userRot+=(e.clientX-dx)*.01;dx=e.clientX}});
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
 const clock=new T.Clock();
@@ -667,12 +633,11 @@ function frame(){
  requestAnimationFrame(frame);if(!vis)return;
  const t=reduce?0:clock.getElapsedTime();
  tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
- model.rotation.y=Math.sin(t*.4)*.55+tx*.5+userRot;
- model.rotation.x=.06+ty*.2;
- model.position.y=-.35+Math.sin(t*.9)*.05;
+ model.rotation.y=Math.sin(t*.4)*.6+tx*.5+userRot;
+ model.rotation.x=.04+ty*.2;
+ model.position.y=Math.sin(t*.9)*.04;
  const b=Math.sin(t*1.1)*.5+.5;
- rLung.scale.set(-(1+.025*b),1+.035*b,1+.025*b);
- lLung.scale.set(1+.025*b,1+.035*b,1+.025*b);
+ lungs.forEach(m=>m.scale.set(1+.012*b,1+.02*b,1+.012*b));
  motes.rotation.y=t*.06;motes.rotation.x=Math.sin(t*.2)*.1;
  renderer.render(scene,cam);
 }
