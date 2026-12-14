@@ -604,7 +604,7 @@ function geo(buf,m,withCol){
  }
  return g;
 }
-Promise.all([fetch('lungs.json').then(r=>r.json()),fetch('lungs.bin').then(r=>r.arrayBuffer())]).then(([meta,buf])=>{
+new Promise((ok,no)=>{const s=document.createElement('script');s.src='lungs-data.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}).then(()=>{const meta=window.LUNGS.meta,bs=atob(window.LUNGS.b64),u8=new Uint8Array(bs.length);for(let i=0;i<bs.length;i++)u8[i]=bs.charCodeAt(i);const buf=u8.buffer;
  const by={};meta.forEach(m=>by[m.name]=m);
  const air=new T.Mesh(geo(buf,by.trachea,false),new T.MeshStandardMaterial({color:0xf3e6d2,roughness:.45}));
  air.renderOrder=0;model.add(air);
@@ -619,7 +619,7 @@ const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute
 motes=new T.Points(pg,new T.PointsMaterial({color:0xcfe0ff,size:.045,transparent:true,opacity:.65,blending:T.AdditiveBlending,depthWrite:false}));scene.add(motes);
 
 function resize(){const r=cv.getBoundingClientRect();if(!r.width)return;renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;
- const fitW=4.3,fitH=4.1,t=Math.tan(cam.fov*Math.PI/360);
+ const fitW=3.7,fitH=3.5,t=Math.tan(cam.fov*Math.PI/360);
  const d=Math.max(fitH/(2*t),fitW/cam.aspect/(2*t));cam.position.set(0,0,d);cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
 resize();addEventListener('resize',resize);
 let mx=0,my=0,tx=0,ty=0,drag=false,dx=0,vis=true,userRot=0;
