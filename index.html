@@ -88,7 +88,7 @@ header.scrolled .burger{color:var(--ink)}
 .chip b{color:var(--mint)}
 .chip.c1{left:-2%;top:18%}.chip.c2{right:-2%;top:46%;animation-delay:-2s}.chip.c3{left:-2%;bottom:12%;animation-delay:-4s}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@media (max-width:900px){.hero{min-height:auto;padding:96px 0 40px}.chip.c2,.chip.c3{display:none}.chip.c1{left:0;top:2%}.scroll-hint{display:none}.lungs{height:380px;min-height:320px}.hero h1{font-size:3.2rem}.chip.c2{right:0}}
+@media (max-width:900px){.hero{min-height:auto;padding:96px 0 40px}.chip.c2,.chip.c3{display:none}.chip.c1{left:0;top:2%}.scroll-hint{display:none}.lungs{height:300px;min-height:260px}.hero h1{font-size:3.2rem}.chip.c2{right:0}}
 @media (prefers-reduced-motion:reduce){.chip,.hero-grid>div>*{animation:none!important}}
 
 /* DIALOG */
@@ -620,7 +620,7 @@ const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute
 motes=new T.Points(pg,new T.PointsMaterial({color:0xcfe0ff,size:.045,transparent:true,opacity:.65,blending:T.AdditiveBlending,depthWrite:false}));scene.add(motes);
 
 function resize(){const r=cv.getBoundingClientRect();if(!r.width)return;renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;
- const fitW=3.7,fitH=3.5,t=Math.tan(cam.fov*Math.PI/360);
+ const fitW=5,fitH=4.8,t=Math.tan(cam.fov*Math.PI/360);
  const d=Math.max(fitH/(2*t),fitW/cam.aspect/(2*t));cam.position.set(0,0,d);cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
 resize();addEventListener('resize',resize);
 let mx=0,my=0,tx=0,ty=0,drag=false,dx=0,vis=true,userRot=0;
@@ -634,7 +634,7 @@ function frame(){
  requestAnimationFrame(frame);if(!vis)return;
  const t=reduce?0:clock.getElapsedTime();
  tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
- model.rotation.y=Math.sin(t*.4)*.6+tx*.5+userRot;
+ model.rotation.y=t*.6+userRot;
  model.rotation.x=.04+ty*.2;
  model.position.y=Math.sin(t*.9)*.04;
  const b=Math.sin(t*1.1)*.5+.5;
