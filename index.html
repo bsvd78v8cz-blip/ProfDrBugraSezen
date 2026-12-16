@@ -397,7 +397,37 @@ html[dir=rtl] .stat{border-right:0;border-left:1px solid var(--line)}
 .edu-card b{display:inline-block;animation:icf 4s ease-in-out infinite}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.reveal{opacity:1!important;transform:none!important}}
+/* MOTION 2 — geçişli tasarım */
+:root{--ease:cubic-bezier(.22,.61,.36,1);--spring:cubic-bezier(.2,1.25,.4,1)}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,0.0348 3.3%,0.1102 6.7%,0.2078 10.0%,0.3359 13.3%,0.4417 16.7%,0.5408 20.0%,0.6301 23.3%,0.7082 26.7%,0.7747 30.0%,0.8301 33.3%,0.8753 36.7%,0.9176 40.0%,0.9444 43.3%,0.9648 46.7%,0.9799 50.0%,0.9908 53.3%,0.9983 56.7%,1.0033 60.0%,1.0068 63.3%,1.0082 66.7%,1.0086 70.0%,1.0084 73.3%,1.0079 76.7%,1.0071 80.0%,1.0061 83.3%,1.0052 86.7%,1.0042 90.0%,1.0034 93.3%,1.0027 96.7%,1)}}
+html.mo .reveal{opacity:0;transform:translateY(48px) scale(.97);filter:blur(10px);transition:opacity .9s var(--ease),transform 1.2s var(--spring),filter .9s var(--ease)}
+html.mo .reveal.side{transform:translateX(-48px) scale(.98)}
+html.mo .reveal.in,html.mo .reveal.side.in{opacity:1;transform:none;filter:none}
+html.mo .reveal.done{filter:none;transition:transform .5s var(--spring),box-shadow .3s,border-color .3s,background .3s}
+html.mo .hero .eyebrow,html.mo .hero h1,html.mo .hero .title,html.mo .hero p.lead,html.mo .hero .lungs,html.mo .hero .scroll-hint{opacity:0}
+html.mo.go .hero .eyebrow,html.mo.go .hero h1,html.mo.go .hero .title,html.mo.go .hero p.lead{animation:rise 1.4s var(--spring) both}
+html.mo.go .hero .eyebrow{animation-delay:.05s}html.mo.go .hero h1{animation-delay:.18s}html.mo.go .hero .title{animation-delay:.34s}html.mo.go .hero p.lead{animation-delay:.48s}
+html.mo.go .hero .lungs{animation:zoomin 1.8s var(--spring) .2s both}
+html.mo.go .hero .scroll-hint{animation:fadein 1s ease 1.4s both}
+@keyframes rise{from{opacity:0;transform:translateY(54px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes zoomin{from{opacity:0;transform:scale(.6) rotate(-8deg);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.hero .hero-grid{transform:translate3d(0,calc(var(--hp,0)*-64px),0) scale(calc(1 - var(--hp,0)*.07));opacity:calc(1 - var(--hp,0)*1.15);transform-origin:50% 0;will-change:transform,opacity}
+.marquee{position:relative;z-index:2;border-radius:30px 30px 0 0;margin-top:-30px}
+.stats,.about,.services,.robotic,#yolculuk,.edu,#yayinlar,.books,.contact,footer{position:relative;z-index:2}
+#hakkinda,#yolculuk,#yayinlar{background-color:#fbfaf6}
+@media (min-width:901px) and (min-height:640px){.hero{position:sticky;top:0;z-index:0}}
+.navpill{position:absolute;top:50%;left:0;height:36px;margin-top:-18px;width:0;border-radius:99px;background:rgba(255,255,255,.14);opacity:0;pointer-events:none;transition:left .55s var(--spring),width .55s var(--spring),opacity .3s,background .3s;z-index:0}
+header.scrolled .navpill{background:rgba(14,26,60,.07)}
+nav ul{position:relative}nav ul li{position:relative;z-index:1}
+@media (hover:hover) and (pointer:fine){
+ html.mo .card.done,html.mo .edu-card.done,html.mo .book.done{transform-style:preserve-3d;will-change:transform}
+ html.mo .card.done:hover,html.mo .edu-card.done:hover,html.mo .book.done:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-8px);transition:transform .12s linear,box-shadow .3s,border-color .3s,background .3s}
+ .mag{transition:transform .5s var(--spring)}
+}
+@media (prefers-reduced-motion:reduce){html.mo .reveal{opacity:1!important;transform:none!important;filter:none!important}html.mo .hero .eyebrow,html.mo .hero h1,html.mo .hero .title,html.mo .hero p.lead,html.mo .hero .lungs,html.mo .hero .scroll-hint{opacity:1!important;animation:none!important}.hero{position:relative!important}.hero .hero-grid{transform:none!important;opacity:1!important}}
 </style>
+<script>document.documentElement.classList.add("mo")</script>
 </head>
 <body>
 
@@ -919,6 +949,35 @@ let c='tr';
 try{const q=new URLSearchParams(location.search).get('lang');if(q&&LANGS.some(l=>l[0]===q))c=q;else{const sv=localStorage.getItem('lang');if(sv&&LANGS.some(l=>l[0]===sv))c=sv;else{const n=(navigator.language||'tr').slice(0,2).toLowerCase();if(LANGS.some(l=>l[0]===n))c=n}}}catch(e){}
 lm.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.l==='tr'));
 if(c!=='tr')setLang(c,false);
+})();
+</script>
+<script>
+/* MOTION 2 */
+(()=>{
+const R=document.documentElement,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.add('go')));
+if(rm)return;
+const hero=document.querySelector('.hero');
+let tk=false;
+const hp=()=>{tk=false;const p=Math.min(1,Math.max(0,scrollY/(innerHeight*.9)));hero.style.setProperty('--hp',p.toFixed(3))};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(hp)}},{passive:true});hp();
+/* nav pill */
+const ul=document.getElementById('menu');
+if(ul){const pill=document.createElement('span');pill.className='navpill';ul.prepend(pill);
+ const links=[...ul.querySelectorAll('a[href^="#"]:not(.cta)')];let cur=null;
+ const place=a=>{if(!a||innerWidth<=1200){pill.style.opacity=0;return}const l=a.getBoundingClientRect(),u=ul.getBoundingClientRect();pill.style.left=(l.left-u.left-10)+'px';pill.style.width=(l.width+20)+'px';pill.style.opacity=1};
+ links.forEach(a=>{a.addEventListener('mouseenter',()=>place(a));a.addEventListener('focus',()=>place(a))});
+ ul.addEventListener('mouseleave',()=>place(cur));
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cur=links.find(a=>a.getAttribute('href')==='#'+e.target.id)||null;place(cur)}}),{rootMargin:'-45% 0px -50% 0px'});
+ document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+ new ResizeObserver(()=>place(cur)).observe(ul);
+}
+/* tilt + magnet */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card,.edu-card,.book');if(!c||!c.classList.contains('done'))return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*9).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*9).toFixed(2)+'deg')},{passive:true});
+ document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.card,.edu-card,.book');if(c){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
+ document.querySelectorAll('.btn,.fab').forEach(b=>{b.classList.add('mag');b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.22).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px)'});b.addEventListener('pointerleave',()=>b.style.transform='')});
+}
 })();
 </script>
 </body>
