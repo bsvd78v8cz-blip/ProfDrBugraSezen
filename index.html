@@ -554,7 +554,7 @@ html[dir=rtl] .fab2{right:auto;left:24px}
       <p data-i="s11" class="lead">Akciğer ve göğüs duvarı hastalıklarında robotik ve minimal invaziv cerrahi. Doğru tanı, kişiye özel planlama ve güvenli tedavi.</p>
     </div>
     <div class="lungs" aria-hidden="true">
-      <canvas id="lung" tabindex="0" role="button" aria-pressed="false" aria-label="Akciğer ve bronş ağacının 360° üç boyutlu modeli. Fareyle takip eder; sürükleyerek döndürülür."></canvas><span class="lhint" data-i="s148">Sürükleyin · tıklayınca durur</span>
+      <canvas id="lung" tabindex="0" role="button" aria-pressed="false" aria-label="Akciğer ve bronş ağacının 360° üç boyutlu modeli. Kendiliğinden döner; sürükleyerek döndürülür, tıklayınca durur."></canvas><span class="lhint" data-i="s148">Sürükleyin · tıklayınca durur</span>
     </div>
   </div>
   <div class="sig"><span class="sig-t" translate="no">Prof. Dr.</span><span class="sig-n" translate="no">Celal Buğra Sezen</span><span class="sig-s" data-i="s133">Robotik ve minimal invaziv göğüs cerrahisi</span></div>
@@ -860,7 +860,7 @@ addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(D[k])openD(
 function refreshDlg(){document.getElementById('dzx').setAttribute('aria-label',TX('close'));document.getElementById('lbx').setAttribute('aria-label',TX('close'));document.getElementById('lb').setAttribute('aria-label',TX('photo'));dz.querySelector('.dz-foot small').textContent=TX('disc');document.getElementById('dzc').textContent=TX('ask');if(dz.open&&curK)openD(curK,false)}
 if(D[location.hash.slice(1)])openD(location.hash.slice(1),false);
 
-/* HERO LUNG 360 (anonymised reconstruction, 120 frames with baked alpha) */
+/* HERO LUNG 360 (anonymised reconstruction, 120 frames with baked alpha; spins, drag to turn, click to freeze) */
 (()=>{
 const cv=document.getElementById('lung');if(!cv)return;
 const ctx=cv.getContext('2d');
@@ -887,16 +887,13 @@ function draw(){
 let lt=0;
 function tick(t){requestAnimationFrame(tick);if(!vis)return;const dt=Math.min(.05,(t-lt)/1000||.016);lt=t;
  if(!drag){ang+=vel*dt;vel*=Math.pow(.04,dt);if(Math.abs(vel)<4)vel=0;
-  /* spins by itself; mouse over it (or a click) freezes it */
-  if(!reduce&&!hover&&!locked&&vel===0)ang+=14*dt}
+  /* spins by itself; drag turns it by hand, a click freezes or releases it */
+  if(!reduce&&!locked&&vel===0)ang+=16*dt}
  mxo+=(mxT-mxo)*Math.min(1,dt*5);draw()}
 const hero=document.querySelector('.hero'),hint=document.querySelector('.lhint');
 const mark=()=>{cv.classList.toggle('lock',locked);cv.setAttribute('aria-pressed',locked)};
-cv.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
-cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;if(!drag)mxT=0}});
 cv.addEventListener('pointermove',e=>{
  if(drag){const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);ang+=dx*.7;vel=dx*.7/Math.max(.008,(e.timeStamp-(cv._t||e.timeStamp))/1000)*.5;cv._t=e.timeStamp;return}
- if(e.pointerType==='mouse'){const r=cv.getBoundingClientRect();mxT=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width/2)))*30}
 });
 cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;moved=0;vel=0;cv._t=0;cv.setPointerCapture(e.pointerId);cv.classList.add('grab')});
 const up=()=>{if(!drag)return;drag=false;cv.classList.remove('grab');cv._t=0;if(moved<6){locked=!locked;vel=0;mark()}else if(Math.abs(vel)>380)vel=Math.sign(vel)*380};
