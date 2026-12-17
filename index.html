@@ -693,16 +693,6 @@ html[dir=rtl] .fab2{right:auto;left:24px}
   </div>
 </section>
 
-<section class="faq" id="sss">
-  <div class="wrap faq-wrap">
-    <div class="sec-head reveal">
-      <span data-i="s145" class="eyebrow">Sık sorulan sorular</span>
-      <h2 data-i="s146">Aklınıza takılanlar.</h2>
-      <p data-i="s147">Hastalık başlıklarından seçilmiş sorular. Ayrıntılar için ilgili hastalık kartını açın.</p>
-    </div>
-    <div id="faqlist" class="reveal"></div>
-  </div>
-</section>
 <section class="contact" id="iletisim">
   <div class="wrap contact-grid">
     <div class="reveal">
@@ -1096,11 +1086,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
 <script>
 /* DOCTOR DESIGN 2 */
 (()=>{
-const FQ=[['pektus',0],['pektus',1],['akciger-kanseri',0],['pnomotoraks',0],['sempatektomi',0],['mezotelyoma',0]];
-const box=document.getElementById('faqlist');
-function buildFaq(){const l=Lg();box.innerHTML=FQ.map(([k,i])=>{const d=(l&&l.D&&l.D[k])||D[k];const q=d.f[i];return '<details><summary><span class="ft">'+esc(d.t)+'</span>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'}).join('')}
-buildFaq();ACCS.push(buildFaq);
-const ids=['top','hakkinda','hastaliklar','robotik','surec','yolculuk','yayinlar','kitaplar','sss','iletisim'];
+const ids=['top','hakkinda','hastaliklar','robotik','surec','yolculuk','yayinlar','kitaplar','iletisim'];
 const nav=document.getElementById('sidx');
 const label=id=>{if(id==='top')return document.querySelector('.hero .eyebrow').textContent;const a=document.querySelector('#menu a[href="#'+id+'"]');if(a)return a.textContent;const e=document.querySelector('#'+id+' .eyebrow');return e?e.textContent:id};
 nav.innerHTML=ids.map(id=>'<a href="#'+id+'"><span></span></a>').join('');
