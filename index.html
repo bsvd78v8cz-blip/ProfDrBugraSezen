@@ -517,6 +517,7 @@ html[dir=rtl] .fab2{right:auto;left:24px}
 #lung:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:6px;border-radius:12px}
 .lhint{position:absolute;left:50%;top:2px;transform:translateX(-50%);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);display:inline-flex;gap:.6em;align-items:center;pointer-events:none;white-space:nowrap}
 .lhint::before,.lhint::after{content:"";width:18px;height:1px;background:rgba(255,255,255,.35)}
+#lung.lock{filter:drop-shadow(0 18px 40px rgba(20,40,120,.45)) brightness(1.06)}
 @media (prefers-reduced-motion:reduce){#lung{transition:none}}
 </style>
 <script>document.documentElement.classList.add("mo")</script>
@@ -553,7 +554,7 @@ html[dir=rtl] .fab2{right:auto;left:24px}
       <p data-i="s11" class="lead">Akciğer ve göğüs duvarı hastalıklarında robotik ve minimal invaziv cerrahi. Doğru tanı, kişiye özel planlama ve güvenli tedavi.</p>
     </div>
     <div class="lungs" aria-hidden="true">
-      <canvas id="lung" tabindex="0" role="img" aria-label="Akciğer ve bronş ağacının 360° üç boyutlu modeli. Fareyle takip eder; sürükleyerek döndürülür."></canvas><span class="lhint" data-i="s148">Döndürmek için sürükleyin</span>
+      <canvas id="lung" tabindex="0" role="button" aria-pressed="false" aria-label="Akciğer ve bronş ağacının 360° üç boyutlu modeli. Fareyle takip eder; sürükleyerek döndürülür."></canvas><span class="lhint" data-i="s148">Sürükleyin · tıklayınca durur</span>
     </div>
   </div>
   <div class="sig"><span class="sig-t" translate="no">Prof. Dr.</span><span class="sig-n" translate="no">Celal Buğra Sezen</span><span class="sig-s" data-i="s133">Robotik ve minimal invaziv göğüs cerrahisi</span></div>
@@ -859,52 +860,48 @@ addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(D[k])openD(
 function refreshDlg(){document.getElementById('dzx').setAttribute('aria-label',TX('close'));document.getElementById('lbx').setAttribute('aria-label',TX('close'));document.getElementById('lb').setAttribute('aria-label',TX('photo'));dz.querySelector('.dz-foot small').textContent=TX('disc');document.getElementById('dzc').textContent=TX('ask');if(dz.open&&curK)openD(curK,false)}
 if(D[location.hash.slice(1)])openD(location.hash.slice(1),false);
 
-/* HERO LUNG 360 (anonymised reconstruction, 96 frames) */
+/* HERO LUNG 360 (anonymised reconstruction, 120 frames with baked alpha) */
 (()=>{
 const cv=document.getElementById('lung');if(!cv)return;
-const ctx=cv.getContext('2d',{willReadFrequently:true});
+const ctx=cv.getContext('2d');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const N=96,imgs=new Array(N);let ready=0,first=false;
-const src=i=>'img/lung/f'+String(i).padStart(3,'0')+'.jpg';
-function load(i){if(imgs[i])return;const im=new Image();im.decoding='async';im.onload=()=>{ready++;if(!first){first=true;cv.classList.add('ok')}};im.src=src(i);imgs[i]=im}
-/* coarse pass first (every 8th), then the rest, so it is rotatable quickly */
-for(let i=0;i<N;i+=8)load(i);
-let queue=[];for(let i=0;i<N;i++)if(i%8)queue.push(i);
-(function pump(){const t=queue.splice(0,6);t.forEach(load);if(queue.length)setTimeout(pump,60)})();
-let W=0,H=0,dpr=1;
-function resize(){const r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.min(devicePixelRatio||1,2);W=Math.round(r.width*dpr);H=Math.round(r.height*dpr);cv.width=W;cv.height=H;last=-1}
-let ang=0,vel=0,drag=false,lx=0,mxo=0,mxT=0,idle=0,vis=true,last=-1;
-const near=i=>{for(let d=0;d<N;d++){for(const s of[i-d,i+d]){const k=((s%N)+N)%N;const im=imgs[k];if(im&&im.complete&&im.naturalWidth)return im}}return null};
+const N=120,imgs=new Array(N);let first=false;
+const small=innerWidth<760||(navigator.connection&&navigator.connection.saveData);
+const src=i=>'img/lung/f'+String(i).padStart(3,'0')+'.webp';
+function load(i){if(imgs[i])return;const im=new Image();im.decoding='async';im.onload=()=>{if(!first){first=true;cv.classList.add('ok')}};im.src=src(i);imgs[i]=im}
+/* coarse pass first, then the rest (every 2nd frame only on small screens) */
+for(let i=0;i<N;i+=10)load(i);
+const queue=[];for(let i=0;i<N;i++)if(i%10&&(!small||i%2===0))queue.push(i);
+(function pump(){queue.splice(0,6).forEach(load);if(queue.length)setTimeout(pump,70)})();
+let W=0,H=0,last=-1;
+function resize(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,2);W=Math.round(r.width*d);H=Math.round(r.height*d);cv.width=W;cv.height=H;last=-1}
+let ang=0,vel=0,drag=false,lx=0,moved=0,mxo=0,mxT=0,idle=0,vis=true,hover=false,locked=false;
+const near=i=>{for(let d=0;d<N;d++){for(const s of[i-d,i+d]){const k=((s%N)+N)%N,im=imgs[k];if(im&&im.complete&&im.naturalWidth)return im}}return null};
 function draw(){
  const f=Math.round(((ang+mxo)/360*N)%N+N*4)%N;
  if(f===last)return;const im=near(f);if(!im||!W)return;last=f;
  ctx.clearRect(0,0,W,H);
- const s=Math.min(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,hh=im.naturalHeight*s,x=(W-w)/2,y=(H-hh)/2;
- ctx.drawImage(im,x,y,w,hh);
- /* key out the dark video background so the page shows through */
- const X=Math.max(0,Math.floor(x)),Y=Math.max(0,Math.floor(y)),RW=Math.min(W-X,Math.ceil(w)),RH=Math.min(H-Y,Math.ceil(hh));
- const d=ctx.getImageData(X,Y,RW,RH),p=d.data;
- for(let r=0;r<RH;r++){const o=r*RW*4,e=o+(RW-3)*4;
-  const bR=Math.min((p[o]+p[o+4]+p[o+8])/3,(p[e]+p[e+4]+p[e+8])/3),bG=Math.min((p[o+1]+p[o+5]+p[o+9])/3,(p[e+1]+p[e+5]+p[e+9])/3),bB=Math.min((p[o+2]+p[o+6]+p[o+10])/3,(p[e+2]+p[e+6]+p[e+10])/3);
-  for(let c=0;c<RW;c++){const i=o+c*4;
-   const df=Math.max(p[i]-bR,p[i+1]-bG,p[i+2]-bB);
-   if(df<=11)p[i+3]=0;else if(df<46){const t=(df-11)/35;p[i+3]=Math.round(t*t*(3-2*t)*255)}}}
- ctx.putImageData(d,X,Y);
+ const s=Math.min(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,hh=im.naturalHeight*s;
+ ctx.imageSmoothingQuality='high';ctx.drawImage(im,(W-w)/2,(H-hh)/2,w,hh);
 }
 let lt=0;
 function tick(t){requestAnimationFrame(tick);if(!vis)return;const dt=Math.min(.05,(t-lt)/1000||.016);lt=t;
  if(!drag){ang+=vel*dt;vel*=Math.pow(.04,dt);if(Math.abs(vel)<4)vel=0;
-  idle+=dt;if(!reduce&&idle>1.2&&vel===0)ang+=9*dt}
- mxo+=(mxT-mxo)*Math.min(1,dt*5);
- draw()}
-const hero=document.querySelector('.hero');
-hero.addEventListener('mousemove',e=>{if(drag)return;const r=cv.getBoundingClientRect();mxT=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/innerWidth*2))*38});
-hero.addEventListener('mouseleave',()=>mxT=0);
-cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;vel=0;idle=0;cv.setPointerCapture(e.pointerId);cv.classList.add('grab')});
-cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;const da=dx*.9;ang+=da;vel=da/Math.max(.008,(e.timeStamp-(cv._t||e.timeStamp))/1000)*.6;cv._t=e.timeStamp;idle=0});
-const up=()=>{drag=false;cv.classList.remove('grab');cv._t=0;idle=0;if(Math.abs(vel)>420)vel=Math.sign(vel)*420};
-cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){ang-=7.5;idle=0}if(e.key==='ArrowRight'){ang+=7.5;idle=0}});
+  /* spins by itself; mouse over it (or a click) freezes it */
+  if(!reduce&&!hover&&!locked&&vel===0)ang+=14*dt}
+ mxo+=(mxT-mxo)*Math.min(1,dt*5);draw()}
+const hero=document.querySelector('.hero'),hint=document.querySelector('.lhint');
+const mark=()=>{cv.classList.toggle('lock',locked);cv.setAttribute('aria-pressed',locked)};
+cv.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;if(!drag)mxT=0}});
+cv.addEventListener('pointermove',e=>{
+ if(drag){const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);ang+=dx*.7;vel=dx*.7/Math.max(.008,(e.timeStamp-(cv._t||e.timeStamp))/1000)*.5;cv._t=e.timeStamp;return}
+ if(e.pointerType==='mouse'){const r=cv.getBoundingClientRect();mxT=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width/2)))*30}
+});
+cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;moved=0;vel=0;cv._t=0;cv.setPointerCapture(e.pointerId);cv.classList.add('grab')});
+const up=()=>{if(!drag)return;drag=false;cv.classList.remove('grab');cv._t=0;if(moved<6){locked=!locked;vel=0;mark()}else if(Math.abs(vel)>380)vel=Math.sign(vel)*380};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{drag=false;cv.classList.remove('grab')});
+cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){ang-=6}else if(e.key==='ArrowRight'){ang+=6}else if(e.key===' '||e.key==='Enter'){e.preventDefault();locked=!locked;mark()}});
 new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
 resize();addEventListener('resize',resize);requestAnimationFrame(tick);
 })();
