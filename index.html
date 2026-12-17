@@ -455,6 +455,62 @@ header.scrolled{box-shadow:0 1px 0 var(--line),0 14px 30px -22px rgba(12,22,51,.
  .mbar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
  .mbar .c1{background:var(--ink);color:#fff}.mbar .c2{background:#25d366;color:#052e16}
 }
+/* DOCTOR DESIGN 2 — sinematik açılış, süreç, SSS, bölüm göstergesi */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero .sig{position:absolute;right:max(4%,calc((100% - 1120px)/2));bottom:clamp(24px,5.5vh,56px);text-align:right;z-index:2;display:none}
+.sig-t{display:block;font:600 .8rem/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--mint);margin-bottom:10px}
+.sig-n{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1;letter-spacing:-.02em;color:#fff}
+.sig-s{display:block;margin-top:14px;font-size:.92rem;color:rgba(255,255,255,.7);max-width:26ch;margin-left:auto}
+@media (min-width:901px){.hero .sig{display:block}.hero .title{display:none}.hero .lungs{margin-top:-70px}}
+html[dir=rtl] .hero .sig{right:auto;left:max(4%,calc((100% - 1120px)/2));text-align:left}
+html[dir=rtl] .sig-s{margin-left:0;margin-right:auto}
+html.mo .hero .sig{opacity:0}
+html.mo.go .hero .sig{animation:rise 1.5s var(--spring) .7s both}
+.cards{counter-reset:c}
+.card[data-k]{counter-increment:c}
+.card[data-k]::after{content:counter(c,decimal-leading-zero);position:absolute;top:22px;right:26px;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:rgba(47,111,237,.4)}
+html[dir=rtl] .card[data-k]::after{right:auto;left:26px}
+.proc{background:var(--sand)}
+.proc,.faq{position:relative;z-index:2}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.proc-grid::before{content:"";position:absolute;left:34px;right:0;top:34px;height:1px;background:linear-gradient(90deg,var(--blue),rgba(47,111,237,.12))}
+.step{position:relative;padding-right:30px}
+.step-n{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-family:var(--serif);font-style:italic;font-size:1.55rem;color:var(--blue);margin-bottom:26px;position:relative;z-index:1;box-shadow:var(--shadow-1)}
+.step h3{font-size:1.3rem;margin-bottom:10px}
+.step p{color:var(--muted);font-size:.97rem}
+html[dir=rtl] .proc-grid::before{left:0;right:34px;background:linear-gradient(270deg,var(--blue),rgba(47,111,237,.12))}
+html[dir=rtl] .step{padding-right:0;padding-left:30px}
+@media (max-width:900px){
+ .proc-grid{grid-template-columns:1fr;gap:34px}
+ .proc-grid::before{left:34px;right:auto;top:0;bottom:0;width:1px;height:auto;background:linear-gradient(var(--blue),rgba(47,111,237,.12))}
+ .step{padding:0 0 0 92px;min-height:68px}.step-n{position:absolute;left:0;top:0;margin:0}
+ html[dir=rtl] .proc-grid::before{left:auto;right:34px}
+ html[dir=rtl] .step{padding:0 92px 0 0}html[dir=rtl] .step-n{left:auto;right:0}
+}
+.faq{background:var(--paper)}
+.faq-wrap{max-width:860px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:24px 48px 24px 0;font-family:var(--serif);font-size:1.2rem;line-height:1.35;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font:300 1.8rem/1 var(--sans);color:var(--blue);transition:transform .35s var(--spring)}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq .ft{display:block;font:600 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:9px}
+.faq details p{padding:0 48px 26px 0;color:var(--muted);max-width:68ch}
+html[dir=rtl] .faq summary{padding:24px 0 24px 48px}html[dir=rtl] .faq summary::after{right:auto;left:6px}html[dir=rtl] .faq details p{padding:0 0 26px 48px}
+.sidx{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:55;display:none;flex-direction:column;gap:15px}
+@media (min-width:1200px){.sidx{display:flex}}
+.sidx a{position:relative;width:12px;height:12px;border-radius:50%;background:rgba(12,22,51,.6);border:2px solid rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(12,22,51,.28);transition:transform .35s var(--spring),background .3s}
+.sidx a.on{background:var(--blue);transform:scale(1.4)}
+.sidx a span{position:absolute;right:28px;top:50%;transform:translateY(-50%) translateX(8px);white-space:nowrap;background:var(--ink);color:#fff;font-size:.78rem;padding:6px 12px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--spring)}
+.sidx a:hover span,.sidx a:focus-visible span{opacity:1;transform:translateY(-50%)}
+html[dir=rtl] .sidx{right:auto;left:20px}html[dir=rtl] .sidx a span{right:auto;left:28px}
+.fab2{position:fixed;right:24px;bottom:92px;z-index:60;width:50px;height:50px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.28);transition:transform .3s var(--spring)}
+.fab2:hover{transform:scale(1.08)}
+html[dir=rtl] .fab2{right:auto;left:24px}
+.fab2 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.fab2{display:none}}
+@media (prefers-reduced-motion:reduce){html.mo .hero .sig{opacity:1!important;animation:none!important}}
 </style>
 <script>document.documentElement.classList.add("mo")</script>
 </head>
@@ -493,6 +549,7 @@ header.scrolled{box-shadow:0 1px 0 var(--line),0 14px 30px -22px rgba(12,22,51,.
       <canvas id="lung"></canvas>
     </div>
   </div>
+  <div class="sig"><span class="sig-t" translate="no">Prof. Dr.</span><span class="sig-n" translate="no">Celal Buğra Sezen</span><span class="sig-s" data-i="s133">Robotik ve minimal invaziv göğüs cerrahisi</span></div>
   <div data-i="s12" class="scroll-hint">Kaydırın</div>
 </section>
 
@@ -564,6 +621,16 @@ header.scrolled{box-shadow:0 1px 0 var(--line),0 14px 30px -22px rgba(12,22,51,.
   </div>
 </section>
 
+<section class="proc" id="surec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span data-i="s134" class="eyebrow">Süreç</span>
+      <h2 data-i="s135">Başvurudan iyileşmeye, adım adım.</h2>
+      <p data-i="s136">Genel bir çerçevedir; kişisel planınız muayenede birlikte belirlenir.</p>
+    </div>
+    <div class="proc-grid"><div class="step reveal" style="transition-delay:0ms"><div class="step-n" aria-hidden="true">1</div><h3 data-i="s137">Başvuru ve değerlendirme</h3><p data-i="s138">Şikâyetleriniz, öykünüz ve varsa tetkikleriniz birlikte gözden geçirilir; sorularınız dinlenir.</p></div><div class="step reveal" style="transition-delay:110ms"><div class="step-n" aria-hidden="true">2</div><h3 data-i="s139">Tanı ve planlama</h3><p data-i="s140">Gerekli görüntüleme ve testlerle tanı netleştirilir; size uygun tedavi seçenekleri anlatılır.</p></div><div class="step reveal" style="transition-delay:220ms"><div class="step-n" aria-hidden="true">3</div><h3 data-i="s141">Tedavi</h3><p data-i="s142">Birlikte karar verilen plana göre, uygun olduğunda robotik ya da minimal invaziv yöntemlerle uygulanır.</p></div><div class="step reveal" style="transition-delay:330ms"><div class="step-n" aria-hidden="true">4</div><h3 data-i="s143">Takip</h3><p data-i="s144">İyileşmeniz izlenir; kontroller ve sonraki adımlar sizinle birlikte planlanır.</p></div></div>
+  </div>
+</section>
 <section id="yolculuk">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -626,6 +693,16 @@ header.scrolled{box-shadow:0 1px 0 var(--line),0 14px 30px -22px rgba(12,22,51,.
   </div>
 </section>
 
+<section class="faq" id="sss">
+  <div class="wrap faq-wrap">
+    <div class="sec-head reveal">
+      <span data-i="s145" class="eyebrow">Sık sorulan sorular</span>
+      <h2 data-i="s146">Aklınıza takılanlar.</h2>
+      <p data-i="s147">Hastalık başlıklarından seçilmiş sorular. Ayrıntılar için ilgili hastalık kartını açın.</p>
+    </div>
+    <div id="faqlist" class="reveal"></div>
+  </div>
+</section>
 <section class="contact" id="iletisim">
   <div class="wrap contact-grid">
     <div class="reveal">
@@ -659,6 +736,8 @@ header.scrolled{box-shadow:0 1px 0 var(--line),0 14px 30px -22px rgba(12,22,51,.
   <div class="wrap credit" data-i="s129">Tasarım ve yazılım: <a href="https://dsmedikalyazilim.com" target="_blank" rel="noopener">DS Medikal Yazılım</a> · 2026</div>
 </footer>
 
+<nav class="sidx" id="sidx"></nav>
+<a class="fab2" href="tel:+905531605531"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="vh" data-i="s130">Ara</span></a>
 <div class="mbar"><a class="c1" href="tel:+905531605531"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span data-i="s130">Ara</span></a><a class="c2" href="https://wa.me/905531605531" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.500 8.500 0 0 1-12.500 7.500L3 21l1.500-5A8.500 8.500 0 1 1 21 12z"/></svg><span data-i="s131">Mesaj</span></a></div>
 <a data-ia="aria-label=a40" class="fab" href="https://wa.me/905531605531" target="_blank" rel="noopener" aria-label="WhatsApp ile iletişim"><svg viewBox="0 0 48 48" width="28" height="28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h32a2 2 0 0 1 2 2v19a2 2 0 0 1-2 2H23l-8 7v-7H8a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z"/></svg></a>
 
@@ -1012,6 +1091,24 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
  document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.card,.edu-card,.book');if(c){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
  document.querySelectorAll('.btn,.fab').forEach(b=>{b.classList.add('mag');b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.22).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.3).toFixed(1)+'px)'});b.addEventListener('pointerleave',()=>b.style.transform='')});
 }
+})();
+</script>
+<script>
+/* DOCTOR DESIGN 2 */
+(()=>{
+const FQ=[['pektus',0],['pektus',1],['akciger-kanseri',0],['pnomotoraks',0],['sempatektomi',0],['mezotelyoma',0]];
+const box=document.getElementById('faqlist');
+function buildFaq(){const l=Lg();box.innerHTML=FQ.map(([k,i])=>{const d=(l&&l.D&&l.D[k])||D[k];const q=d.f[i];return '<details><summary><span class="ft">'+esc(d.t)+'</span>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'}).join('')}
+buildFaq();ACCS.push(buildFaq);
+const ids=['top','hakkinda','hastaliklar','robotik','surec','yolculuk','yayinlar','kitaplar','sss','iletisim'];
+const nav=document.getElementById('sidx');
+const label=id=>{if(id==='top')return document.querySelector('.hero .eyebrow').textContent;const a=document.querySelector('#menu a[href="#'+id+'"]');if(a)return a.textContent;const e=document.querySelector('#'+id+' .eyebrow');return e?e.textContent:id};
+nav.innerHTML=ids.map(id=>'<a href="#'+id+'"><span></span></a>').join('');
+const as=[...nav.children];
+function lab(){const n=document.querySelector('nav[aria-label]');if(n)nav.setAttribute('aria-label',n.getAttribute('aria-label'));ids.forEach((id,i)=>{as[i].firstChild.textContent=label(id);as[i].setAttribute('aria-label',label(id))})}
+lab();ACCS.push(lab);
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id||'top';as.forEach((a,i)=>a.classList.toggle('on',ids[i]===id))}}),{rootMargin:'-45% 0px -50% 0px'});
+ids.forEach(id=>{const el=id==='top'?document.querySelector('.hero'):document.getElementById(id);if(el){if(id==='top')el.id='';so.observe(el)}});
 })();
 </script>
 </body>
